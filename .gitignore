@@ -1,6 +1,11 @@
+# Derleme ciktilari
 *.o
+*.d
 *.out
 *.exe
 sim_app
+
+# Isletim sistemi / editor dosyalari
 .DS_Store
 .vscode/
+.idea/
