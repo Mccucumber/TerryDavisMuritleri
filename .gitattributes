@@ -1,0 +1,5 @@
+# Satir sonlarini depoda LF olarak tut (Windows CRLF sorunlarini onler).
+* text=auto eol=lf
+
+# Makefile komut satirlari TAB ile baslamali; satir sonu her zaman LF.
+Makefile text eol=lf
