@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <rect width="560" height="260" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="16" font-weight="bold">Döngüsel bekleme (zıt sıralı kilitleme)</text>
+
+  <!-- C1 -->
+  <ellipse cx="120" cy="140" rx="62" ry="38" fill="#f4cccc" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="120" y="136" text-anchor="middle" font-size="18" font-weight="bold">C1</text>
+  <text x="120" y="158" text-anchor="middle" font-size="12">tutar: A</text>
+
+  <!-- C2 -->
+  <ellipse cx="440" cy="140" rx="62" ry="38" fill="#f4cccc" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="440" y="136" text-anchor="middle" font-size="18" font-weight="bold">C2</text>
+  <text x="440" y="158" text-anchor="middle" font-size="12">tutar: B</text>
+
+  <!-- C1 -> C2 : B kilidini bekler -->
+  <path d="M170,115 C240,60 320,60 390,115" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ok)"/>
+  <text x="280" y="62" text-anchor="middle" font-size="13" fill="#c0392b">B kilidini bekler</text>
+
+  <!-- C2 -> C1 : A kilidini bekler -->
+  <path d="M390,165 C320,220 240,220 170,165" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ok)"/>
+  <text x="280" y="232" text-anchor="middle" font-size="13" fill="#c0392b">A kilidini bekler</text>
+</svg>
