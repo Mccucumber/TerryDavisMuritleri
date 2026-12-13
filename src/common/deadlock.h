@@ -103,6 +103,14 @@ void deadlock_monitor_init(void);
  */
 void deadlock_monitor_configure(int check_interval_ms, int threshold_ms, int status_period_ms);
 
+/*
+ * Her kilitlenme olayinda bekleme grafigini Graphviz (.dot) dosyasi olarak
+ * verilen klasore yazar: <klasor>/kilitlenme_01.dot, kilitlenme_02.dot ...
+ * Klasor onceden var olmalidir. NULL veya "" verilirse dosya yazilmaz
+ * (varsayilan). Resme cevirmek icin: dot -Tpng kilitlenme_01.dot -o graf.png
+ */
+void deadlock_set_graph_output(const char *directory);
+
 /* Izleme is parcacigini durdurur ve bekler (join). Ozet icin deadlock_print_summary. */
 void deadlock_monitor_destroy(void);
 
@@ -187,6 +195,12 @@ bool deadlock_should_abort(const char *thread_id);
 
 /* Program basindan beri tespit edilen kilitlenme olayi sayisi. */
 int deadlock_get_count(void);
+
+/*
+ * Kilitlenmenin olusmasi ile tespit edilmesi arasinda gecen ortalama sure (ms).
+ * Hic kilitlenme yoksa 0 dondurur.
+ */
+double deadlock_get_avg_detection_ms(void);
 
 /* Kilitlenme sayilari, kaynak cekismesi ve bloke sureleri ozetini basar. */
 void deadlock_print_summary(void);

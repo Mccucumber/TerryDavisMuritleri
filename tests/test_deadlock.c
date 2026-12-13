@@ -38,6 +38,7 @@
 
 #include <pthread.h>
 #include <stdio.h>
+#include <string.h>
 #include <unistd.h>
 
 /* Basit sonuc yazdirma yardimcisi: gecerse 0, kalirsa 1 dondurur */
@@ -132,6 +133,10 @@ static int scenario_opposite_order(void)
 static int scenario_capacity_reports(void)
 {
     printf("\n=== Senaryo 2: Kapasite kilitlenmesi (Deney 5 modeli) ===\n");
+    /* Bu senaryoda bekleme grafigini .dot dosyasina da yazdir */
+    const char *dot_path = "tests/kilitlenme_01.dot";
+    remove(dot_path);
+    deadlock_set_graph_output("tests");
     deadlock_monitor_init();
     deadlock_register_thread("C1", 'A', 'B'); /* A'yi tuketir, B'ye uretir */
     deadlock_register_thread("C2", 'B', 'A'); /* B'yi tuketir, A'ya uretir */
@@ -140,6 +145,29 @@ static int scenario_capacity_reports(void)
     deadlock_report_blocked("C2", 'A', DL_WAIT_FULL);
     usleep(600000); /* esikten (300 ms) uzun bekle; izleyici kendisi yakalamali */
     int failures = check("Kapasite kilitlenmesi tespit edildi", deadlock_get_count() == 1);
+
+    /* Tespit gecikmesi esikten (300 ms) kisa olamaz, birkac kontrol
+     * araligindan (100 ms) fazla da gecikmemeli */
+    double latency = deadlock_get_avg_detection_ms();
+    printf("      (tespit gecikmesi: %.1f ms)\n", latency);
+    failures += check("Tespit gecikmesi makul (300-600 ms arasi)",
+                      latency >= 300.0 && latency <= 600.0);
+
+    /* Grafik dosyasi yazilmis ve iki kenari da iceriyor olmali */
+    FILE *f = fopen(dot_path, "r");
+    bool edge1 = false, edge2 = false;
+    if (f != NULL) {
+        char row[256];
+        while (fgets(row, sizeof(row), f) != NULL) {
+            if (strstr(row, "\"C1\" -> \"C2\"") != NULL) edge1 = true;
+            if (strstr(row, "\"C2\" -> \"C1\"") != NULL) edge2 = true;
+        }
+        fclose(f);
+        remove(dot_path); /* testin biraktigi dosyayi temizle */
+    }
+    failures += check("Bekleme grafigi .dot dosyasina dogru yazildi", edge1 && edge2);
+
+    deadlock_set_graph_output(NULL);
     deadlock_report_unblocked("C1");
     deadlock_report_unblocked("C2");
     deadlock_monitor_destroy();

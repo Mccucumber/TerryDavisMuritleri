@@ -124,6 +124,11 @@ static int g_recovery_count = 0;        /* Kurbanin geri cekildigi kurtarmalar *
 static uint64_t g_last_mask = 0;        /* Son tespit edilen kilitli kume (bit maskesi) */
 static long long g_last_event_us = 0;   /* Son olayin raporlandigi an */
 static long long g_start_us = 0;        /* Izlemenin basladigi an */
+static long long g_latency_total_us = 0;/* Tespit gecikmelerinin toplami */
+static long long g_latency_max_us = 0;  /* En uzun tespit gecikmesi */
+
+/* Bekleme grafigi .dot dosyalarinin yazilacagi klasor ("" = yazma) */
+static char g_graph_dir[256] = "";
 
 /* Izleme is parcacigi */
 static pthread_t g_monitor_thread;
@@ -227,6 +232,17 @@ void deadlock_monitor_configure(int check_interval_ms, int threshold_ms, int sta
     pthread_mutex_unlock(&g_lock);
 }
 
+void deadlock_set_graph_output(const char *directory)
+{
+    pthread_mutex_lock(&g_lock);
+    if (directory == NULL) {
+        g_graph_dir[0] = '\0';
+    } else {
+        snprintf(g_graph_dir, sizeof(g_graph_dir), "%s", directory);
+    }
+    pthread_mutex_unlock(&g_lock);
+}
+
 void deadlock_monitor_init(void)
 {
     pthread_mutex_lock(&g_lock);
@@ -242,6 +258,8 @@ void deadlock_monitor_init(void)
     g_recovery_count = 0;
     g_last_mask = 0;
     g_last_event_us = 0;
+    g_latency_total_us = 0;
+    g_latency_max_us = 0;
     g_start_us = now_us();
     g_stop_requested = false;
     bool already_running = g_monitor_running;
@@ -693,6 +711,88 @@ static void describe_waiter(int i, long long now, char *out, size_t out_len)
     }
 }
 
+/* i -> j kenarinin etiketi: "B kilidi", "A dolu" veya "A bos". g_lock tutulmali. */
+static void edge_label(int i, char *out, size_t out_len)
+{
+    const DlThread *t = &g_threads[i];
+    char name = g_res[t->wait_res].name;
+    const char *kind = t->state == ST_WAIT_LOCK ? "kilidi"
+                     : t->state == ST_WAIT_FULL ? "dolu" : "bos";
+    snprintf(out, out_len, "%c %s", name, kind);
+}
+
+/*
+ * Kilitlenmis kumenin bekleme grafigini Graphviz (.dot) dosyasina yazar.
+ * Kilit kenarlari duz, VEYA (tampon dolu/bos) kenarlari kesikli cizilir;
+ * dongu kenarlari kirmizi ve kalin gosterilir. g_lock tutulmali.
+ */
+static void write_graph_dot(uint64_t mask, const int *cycle, int cycle_len, long long now)
+{
+    if (g_graph_dir[0] == '\0') {
+        return; /* Dosya ciktisi kapali */
+    }
+
+    char path[300];
+    snprintf(path, sizeof(path), "%s/kilitlenme_%02d.dot", g_graph_dir, g_deadlock_count);
+    FILE *f = fopen(path, "w");
+    if (f == NULL) {
+        log_event(MON_ID, "UYARI: bekleme grafigi dosyasi acilamadi: %s", path);
+        return;
+    }
+
+    fprintf(f, "digraph kilitlenme_%02d {\n", g_deadlock_count);
+    fprintf(f, "  rankdir=LR;\n");
+    fprintf(f, "  label=\"Kilitlenme #%d - %s\";\n", g_deadlock_count,
+            cycle_len > 0 ? "Dongusel bekleme" : "Kapasite kilitlenmesi");
+    fprintf(f, "  node [shape=ellipse, fontname=\"Helvetica\"];\n");
+    fprintf(f, "  edge [fontname=\"Helvetica\", fontsize=10];\n");
+
+    /* Dugumler: kilitli olanlar kirmizi, bekledikleri diger is parcaciklari gri */
+    for (int i = 0; i < g_thread_count && i < 64; i++) {
+        bool member = (mask & (1ULL << i)) != 0;
+        bool target = false;
+        for (int j = 0; !member && j < g_thread_count && j < 64; j++) {
+            if ((mask & (1ULL << j)) && waits_for(j, i)) {
+                target = true;
+            }
+        }
+        if (member) {
+            fprintf(f, "  \"%s\" [style=filled, fillcolor=\"#f4cccc\", label=\"%s\\n%lld ms\"];\n",
+                    g_threads[i].id, g_threads[i].id,
+                    (now - g_threads[i].wait_since_us) / 1000LL);
+        } else if (target) {
+            fprintf(f, "  \"%s\" [style=filled, fillcolor=\"#eeeeee\"];\n", g_threads[i].id);
+        }
+    }
+
+    /* Kenarlar: kilitli her is parcacigindan bekledigi is parcaciklarina */
+    for (int i = 0; i < g_thread_count && i < 64; i++) {
+        if (!(mask & (1ULL << i))) {
+            continue;
+        }
+        char label[32];
+        edge_label(i, label, sizeof(label));
+        for (int j = 0; j < g_thread_count && j < 64; j++) {
+            if (!waits_for(i, j)) {
+                continue;
+            }
+            bool in_cycle = false;
+            for (int k = 0; k < cycle_len; k++) {
+                if (cycle[k] == i && cycle[(k + 1) % cycle_len] == j) {
+                    in_cycle = true;
+                }
+            }
+            fprintf(f, "  \"%s\" -> \"%s\" [label=\"%s\"%s%s];\n",
+                    g_threads[i].id, g_threads[j].id, label,
+                    g_threads[i].state == ST_WAIT_LOCK ? "" : ", style=dashed",
+                    in_cycle ? ", color=red, penwidth=2" : "");
+        }
+    }
+    fprintf(f, "}\n");
+    fclose(f);
+    log_event(MON_ID, "    Bekleme grafigi dosyaya yazildi: %s", path);
+}
+
 /* Yeni bir kilitlenme olayini ayrintili olarak loglar. g_lock tutulmali. */
 static void report_deadlock(uint64_t mask, long long now)
 {
@@ -718,6 +818,24 @@ static void report_deadlock(uint64_t mask, long long now)
               ? "Dongusel bekleme (kilitler zit sirada alinmis)"
               : "Kapasite kilitlenmesi (tamponlar dolu/bos, kimse ilerleyemiyor)");
 
+    /*
+     * Tespit gecikmesi: kilitlenme, kumedeki SON is parcacigi beklemeye
+     * basladiginda tamamlanmistir; o andan simdiye kadar gecen sure.
+     */
+    long long formed_us = 0;
+    for (int i = 0; i < g_thread_count && i < 64; i++) {
+        if ((mask & (1ULL << i)) && g_threads[i].wait_since_us > formed_us) {
+            formed_us = g_threads[i].wait_since_us;
+        }
+    }
+    long long latency_us = now - formed_us;
+    g_latency_total_us += latency_us;
+    if (latency_us > g_latency_max_us) {
+        g_latency_max_us = latency_us;
+    }
+    log_event(MON_ID, "    Tespit gecikmesi: %lld ms (kilitlenme olustuktan sonra)",
+              latency_us / 1000LL);
+
     /* Bekleme grafiginin kilitli kismini yazdir */
     log_event(MON_ID, "    Bekleme grafigi:");
     for (int i = 0; i < g_thread_count && i < 64; i++) {
@@ -726,6 +844,7 @@ static void report_deadlock(uint64_t mask, long long now)
             log_event(MON_ID, "      %s", line);
         }
     }
+    write_graph_dot(mask, cycle, cycle_len, now);
 
     /* Dongu varsa okunabilir sekilde yazdir: C1 -(B)-> C2 -(A)-> C1 */
     if (cycle_len > 0) {
@@ -850,6 +969,16 @@ bool deadlock_should_abort(const char *thread_id)
     return abort_now;
 }
 
+double deadlock_get_avg_detection_ms(void)
+{
+    pthread_mutex_lock(&g_lock);
+    double avg = g_deadlock_count > 0
+               ? (double)g_latency_total_us / 1000.0 / (double)g_deadlock_count
+               : 0.0;
+    pthread_mutex_unlock(&g_lock);
+    return avg;
+}
+
 int deadlock_get_count(void)
 {
     pthread_mutex_lock(&g_lock);
@@ -900,6 +1029,11 @@ void deadlock_print_summary(void)
     printf("\n  - Dongusel bekleme (kilit)   : %d\n", g_lock_cycle_count);
     printf("  - Kapasite kilitlenmesi      : %d\n", g_capacity_count);
     printf("Kurtarma (kurban geri cekildi) : %d\n", g_recovery_count);
+    if (g_deadlock_count > 0) {
+        printf("Tespit gecikmesi               : ort. %.1f ms, en fazla %.1f ms\n",
+               (double)g_latency_total_us / 1000.0 / (double)g_deadlock_count,
+               (double)g_latency_max_us / 1000.0);
+    }
 
     printf("\n%-7s %10s %11s %10s %8s %13s %10s %10s %9s\n", "Kaynak", "Istek", "Kilit alma",
            "Cekismeli", "Oran(%)", "Ort.bekl(us)", "Maks.bekl", "Dolu bkl.", "Bos bkl.");
