@@ -1,0 +1,401 @@
+[+000000 ms] [MAIN      ] Sistem baslatiliyor: configs/deney4.cfg
+[+000000 ms] [MAIN      ] Yapilandirma yuklendi -> A[5], B[0], Sure: 60 sn, Is parcacigi: 14
+[+000000 ms] [DL-MONITOR] Kilitlenme izleyici basladi (kontrol: 200 ms, esik: 1000 ms)
+[+000000 ms] [C1        ] A kilidini aldi
+[+000000 ms] [C2        ] A kilidini aldi
+[+000000 ms] [C3        ] A kilidini aldi
+[+000001 ms] [C4        ] A kilidini aldi
+[+000001 ms] [C5        ] A kilidini aldi
+[+000001 ms] [C6        ] A kilidini aldi
+[+000001 ms] [C7        ] A kilidini aldi
+[+000001 ms] [C8        ] A kilidini aldi
+[+000001 ms] [C9        ] A kilidini aldi
+[+000001 ms] [MAIN      ] 14/14 is parcacigi baslatildi, simulasyon calisiyor...
+[+000001 ms] [C10       ] A kilidini aldi
+[+000050 ms] [P1        ] Uretti: 1000001
+[+000050 ms] [P1        ] A kilidini aldi
+[+000050 ms] [P1        ] Tampon A <- 1000001 yazildi (doluluk: 1/5)
+[+000050 ms] [P2        ] Uretti: 2000001
+[+000050 ms] [P1        ] A kilidini birakti
+[+000050 ms] [C1        ] Tampon A -> 1000001 okundu (doluluk: 0/5)
+[+000050 ms] [C1        ] A kilidini birakti
+[+000050 ms] [C1        ] Tuketti: 1000001
+[+000050 ms] [P2        ] A kilidini aldi
+[+000050 ms] [P2        ] Tampon A <- 2000001 yazildi (doluluk: 1/5)
+[+000050 ms] [P2        ] A kilidini birakti
+[+000050 ms] [C2        ] Tampon A -> 2000001 okundu (doluluk: 0/5)
+[+000050 ms] [C2        ] A kilidini birakti
+[+000050 ms] [C2        ] Tuketti: 2000001
+[+000050 ms] [P3        ] Uretti: 3000001
+[+000050 ms] [P3        ] A kilidini aldi
+[+000050 ms] [P3        ] Tampon A <- 3000001 yazildi (doluluk: 1/5)
+[+000050 ms] [P3        ] A kilidini birakti
+[+000050 ms] [C3        ] Tampon A -> 3000001 okundu (doluluk: 0/5)
+[+000050 ms] [C3        ] A kilidini birakti
+[+000050 ms] [C3        ] Tuketti: 3000001
+[+000050 ms] [P4        ] Uretti: 4000001
+[+000050 ms] [P4        ] A kilidini aldi
+[+000050 ms] [P4        ] Tampon A <- 4000001 yazildi (doluluk: 1/5)
+[+000050 ms] [P4        ] A kilidini birakti
+[+000050 ms] [C4        ] Tampon A -> 4000001 okundu (doluluk: 0/5)
+[+000050 ms] [C4        ] A kilidini birakti
+[+000050 ms] [C4        ] Tuketti: 4000001
+[+000060 ms] [C1        ] A kilidini aldi
+[+000060 ms] [C2        ] A kilidini aldi
+[+000060 ms] [C3        ] A kilidini aldi
+[+000061 ms] [C4        ] A kilidini aldi
+[+000100 ms] [P1        ] Uretti: 1000002
+[+000100 ms] [P1        ] A kilidini aldi
+[+000100 ms] [P1        ] Tampon A <- 1000002 yazildi (doluluk: 1/5)
+[+000100 ms] [P2        ] Uretti: 2000002
+[+000100 ms] [P1        ] A kilidini birakti
+[+000100 ms] [C5        ] Tampon A -> 1000002 okundu (doluluk: 0/5)
+[+000101 ms] [C5        ] A kilidini birakti
+[+000101 ms] [P4        ] Uretti: 4000002
+[+000101 ms] [C5        ] Tuketti: 1000002
+[+000101 ms] [P2        ] A kilidini aldi
+[+000101 ms] [P2        ] Tampon A <- 2000002 yazildi (doluluk: 1/5)
+[+000101 ms] [P3        ] Uretti: 3000002
+[+000101 ms] [P2        ] A kilidini birakti
+[+000101 ms] [C6        ] Tampon A -> 2000002 okundu (doluluk: 0/5)
+[+000101 ms] [C6        ] A kilidini birakti
+[+000101 ms] [P4        ] A kilidini aldi
+[+000101 ms] [P4        ] Tampon A <- 4000002 yazildi (doluluk: 1/5)
+[+000101 ms] [C6        ] Tuketti: 2000002
+[+000101 ms] [P4        ] A kilidini birakti
+[+000101 ms] [C7        ] Tampon A -> 4000002 okundu (doluluk: 0/5)
+[+000101 ms] [C7        ] A kilidini birakti
+[+000101 ms] [C7        ] Tuketti: 4000002
+[+000101 ms] [P3        ] A kilidini aldi
+[+000101 ms] [P3        ] Tampon A <- 3000002 yazildi (doluluk: 1/5)
+[+000101 ms] [P3        ] A kilidini birakti
+[+000101 ms] [C8        ] Tampon A -> 3000002 okundu (doluluk: 0/5)
+[+000101 ms] [C8        ] A kilidini birakti
+[+000101 ms] [C8        ] Tuketti: 3000002
+[+000111 ms] [C5        ] A kilidini aldi
+[+000111 ms] [C6        ] A kilidini aldi
+[+000111 ms] [C7        ] A kilidini aldi
+[+000111 ms] [C8        ] A kilidini aldi
+[+000151 ms] [P1        ] Uretti: 1000003
+[+000151 ms] [P1        ] A kilidini aldi
+[+000151 ms] [P1        ] Tampon A <- 1000003 yazildi (doluluk: 1/5)
+[+000151 ms] [P1        ] A kilidini birakti
+[+000151 ms] [C1        ] Tampon A -> 1000003 okundu (doluluk: 0/5)
+[+000151 ms] [C1        ] A kilidini birakti
+[+000151 ms] [P4        ] Uretti: 4000003
+[+000151 ms] [P4        ] A kilidini aldi
+[+000151 ms] [P4        ] Tampon A <- 4000003 yazildi (doluluk: 1/5)
+[+000151 ms] [C1        ] Tuketti: 1000003
+[+000151 ms] [P2        ] Uretti: 2000003
+[+000151 ms] [P3        ] Uretti: 3000003
+[+000151 ms] [P4        ] A kilidini birakti
+[+000151 ms] [C2        ] Tampon A -> 4000003 okundu (doluluk: 0/5)
+[+000151 ms] [C2        ] A kilidini birakti
+[+000151 ms] [C2        ] Tuketti: 4000003
+[+000151 ms] [P3        ] A kilidini aldi
+[+000151 ms] [P3        ] Tampon A <- 3000003 yazildi (doluluk: 1/5)
+[+000151 ms] [P3        ] A kilidini birakti
+[+000151 ms] [C3        ] Tampon A -> 3000003 okundu (doluluk: 0/5)
+[+000151 ms] [C3        ] A kilidini birakti
+[+000151 ms] [C3        ] Tuketti: 3000003
+[+000151 ms] [P2        ] A kilidini aldi
+[+000151 ms] [P2        ] Tampon A <- 2000003 yazildi (doluluk: 1/5)
+[+000151 ms] [P2        ] A kilidini birakti
+[+000151 ms] [C4        ] Tampon A -> 2000003 okundu (doluluk: 0/5)
+[+000151 ms] [C4        ] A kilidini birakti
+[+000151 ms] [C4        ] Tuketti: 2000003
+[+000161 ms] [C1        ] A kilidini aldi
+[+000161 ms] [C3        ] A kilidini aldi
+[+000161 ms] [C2        ] A kilidini aldi
+[+000161 ms] [C4        ] A kilidini aldi
+[+000201 ms] [P1        ] Uretti: 1000004
+[+000201 ms] [P1        ] A kilidini aldi
+[+000201 ms] [P1        ] Tampon A <- 1000004 yazildi (doluluk: 1/5)
+[+000201 ms] [P1        ] A kilidini birakti
+[+000201 ms] [C9        ] Tampon A -> 1000004 okundu (doluluk: 0/5)
+[+000201 ms] [C9        ] A kilidini birakti
+[+000201 ms] [C9        ] Tuketti: 1000004
+[+000201 ms] [P3        ] Uretti: 3000004
+[+000201 ms] [P3        ] A kilidini aldi
+[+000201 ms] [P3        ] Tampon A <- 3000004 yazildi (doluluk: 1/5)
+[+000201 ms] [P3        ] A kilidini birakti
+[+000201 ms] [P4        ] Uretti: 4000004
+[+000201 ms] [P2        ] Uretti: 2000004
+[+000201 ms] [C10       ] Tampon A -> 3000004 okundu (doluluk: 0/5)
+[+000201 ms] [C10       ] A kilidini birakti
+[+000201 ms] [C10       ] Tuketti: 3000004
+[+000201 ms] [P2        ] A kilidini aldi
+[+000201 ms] [P2        ] Tampon A <- 2000004 yazildi (doluluk: 1/5)
+[+000201 ms] [P2        ] A kilidini birakti
+[+000201 ms] [C5        ] Tampon A -> 2000004 okundu (doluluk: 0/5)
+[+000201 ms] [C5        ] A kilidini birakti
+[+000201 ms] [C5        ] Tuketti: 2000004
+[+000201 ms] [P4        ] A kilidini aldi
+[+000201 ms] [P4        ] Tampon A <- 4000004 yazildi (doluluk: 1/5)
+[+000201 ms] [P4        ] A kilidini birakti
+[+000201 ms] [C6        ] Tampon A -> 4000004 okundu (doluluk: 0/5)
+[+000201 ms] [C6        ] A kilidini birakti
+[+000201 ms] [C6        ] Tuketti: 4000004
+[+000211 ms] [C9        ] A kilidini aldi
+[+000211 ms] [C10       ] A kilidini aldi
+[+000212 ms] [C5        ] A kilidini aldi
+[+000212 ms] [C6        ] A kilidini aldi
+[+000251 ms] [P1        ] Uretti: 1000005
+[+000251 ms] [P1        ] A kilidini aldi
+[+000251 ms] [P1        ] Tampon A <- 1000005 yazildi (doluluk: 1/5)
+[+000251 ms] [P1        ] A kilidini birakti
+[+000251 ms] [P3        ] Uretti: 3000005
+[+000251 ms] [P3        ] A kilidini aldi
+[+000251 ms] [P3        ] Tampon A <- 3000005 yazildi (doluluk: 2/5)
+[+000251 ms] [P3        ] A kilidini birakti
+[+000251 ms] [P2        ] Uretti: 2000005
+[+000251 ms] [P2        ] A kilidini aldi
+[+000251 ms] [P2        ] Tampon A <- 2000005 yazildi (doluluk: 3/5)
+[+000251 ms] [P2        ] A kilidini birakti
+[+000251 ms] [C2        ] Tampon A -> 1000005 okundu (doluluk: 2/5)
+[+000251 ms] [C2        ] A kilidini birakti
+[+000251 ms] [C2        ] Tuketti: 1000005
+[+000251 ms] [C1        ] Tampon A -> 3000005 okundu (doluluk: 1/5)
+[+000251 ms] [C1        ] A kilidini birakti
+[+000251 ms] [C1        ] Tuketti: 3000005
+[+000252 ms] [C3        ] Tampon A -> 2000005 okundu (doluluk: 0/5)
+[+000252 ms] [C3        ] A kilidini birakti
+[+000252 ms] [C3        ] Tuketti: 2000005
+[+000252 ms] [P4        ] Uretti: 4000005
+[+000252 ms] [P4        ] A kilidini aldi
+[+000252 ms] [P4        ] Tampon A <- 4000005 yazildi (doluluk: 1/5)
+[+000252 ms] [P4        ] A kilidini birakti
+[+000252 ms] [C4        ] Tampon A -> 4000005 okundu (doluluk: 0/5)
+[+000252 ms] [C4        ] A kilidini birakti
+[+000252 ms] [C4        ] Tuketti: 4000005
+[+000262 ms] [C1        ] A kilidini aldi
+[+000262 ms] [C2        ] A kilidini aldi
+[+000262 ms] [C3        ] A kilidini aldi
+[+000262 ms] [C4        ] A kilidini aldi
+[+000301 ms] [P1        ] Uretti: 1000006
+[+000301 ms] [P1        ] A kilidini aldi
+[+000301 ms] [P1        ] Tampon A <- 1000006 yazildi (doluluk: 1/5)
+[+000302 ms] [P1        ] A kilidini birakti
+[+000302 ms] [P2        ] Uretti: 2000006
+[+000302 ms] [P2        ] A kilidini aldi
+[+000302 ms] [P2        ] Tampon A <- 2000006 yazildi (doluluk: 2/5)
+[+000302 ms] [P2        ] A kilidini birakti
+[+000302 ms] [P3        ] Uretti: 3000006
+[+000302 ms] [P3        ] A kilidini aldi
+[+000302 ms] [P3        ] Tampon A <- 3000006 yazildi (doluluk: 3/5)
+[+000302 ms] [P3        ] A kilidini birakti
+[+000302 ms] [C7        ] Tampon A -> 1000006 okundu (doluluk: 2/5)
+[+000302 ms] [C7        ] A kilidini birakti
+[+000302 ms] [C7        ] Tuketti: 1000006
+[+000302 ms] [C9        ] Tampon A -> 2000006 okundu (doluluk: 1/5)
+[+000302 ms] [C9        ] A kilidini birakti
+[+000302 ms] [C9        ] Tuketti: 2000006
+[+000302 ms] [P4        ] Uretti: 4000006
+[+000302 ms] [P4        ] A kilidini aldi
+[+000302 ms] [P4        ] Tampon A <- 4000006 yazildi (doluluk: 2/5)
+[+000302 ms] [P4        ] A kilidini birakti
+[+000302 ms] [C10       ] Tampon A -> 3000006 okundu (doluluk: 1/5)
+[+000302 ms] [C10       ] A kilidini birakti
+[+000302 ms] [C10       ] Tuketti: 3000006
+[+000302 ms] [C8        ] Tampon A -> 4000006 okundu (doluluk: 0/5)
+[+000302 ms] [C8        ] A kilidini birakti
+[+000302 ms] [C8        ] Tuketti: 4000006
+[+000312 ms] [C7        ] A kilidini aldi
+[+000312 ms] [C9        ] A kilidini aldi
+[+000312 ms] [C10       ] A kilidini aldi
+[+000312 ms] [C8        ] A kilidini aldi
+[+000352 ms] [P2        ] Uretti: 2000007
+[+000352 ms] [P3        ] Uretti: 3000007
+[+000352 ms] [P3        ] A kilidini aldi
+[+000352 ms] [P3        ] Tampon A <- 3000007 yazildi (doluluk: 1/5)
+[+000352 ms] [P1        ] Uretti: 1000007
+[+000352 ms] [P3        ] A kilidini birakti
+[+000352 ms] [P2        ] A kilidini aldi
+[+000352 ms] [P2        ] Tampon A <- 2000007 yazildi (doluluk: 2/5)
+[+000352 ms] [P2        ] A kilidini birakti
+[+000352 ms] [C2        ] Tampon A -> 3000007 okundu (doluluk: 1/5)
+[+000352 ms] [C2        ] A kilidini birakti
+[+000352 ms] [C2        ] Tuketti: 3000007
+[+000352 ms] [P1        ] A kilidini aldi
+[+000352 ms] [P1        ] Tampon A <- 1000007 yazildi (doluluk: 2/5)
+[+000352 ms] [P1        ] A kilidini birakti
+[+000352 ms] [C3        ] Tampon A -> 2000007 okundu (doluluk: 1/5)
+[+000352 ms] [C3        ] A kilidini birakti
+[+000352 ms] [C3        ] Tuketti: 2000007
+[+000352 ms] [C1        ] Tampon A -> 1000007 okundu (doluluk: 0/5)
+[+000352 ms] [C1        ] A kilidini birakti
+[+000352 ms] [C1        ] Tuketti: 1000007
+[+000352 ms] [P4        ] Uretti: 4000007
+[+000352 ms] [P4        ] A kilidini aldi
+[+000352 ms] [P4        ] Tampon A <- 4000007 yazildi (doluluk: 1/5)
+[+000352 ms] [P4        ] A kilidini birakti
+[+000352 ms] [C4        ] Tampon A -> 4000007 okundu (doluluk: 0/5)
+[+000352 ms] [C4        ] A kilidini birakti
+[+000352 ms] [C4        ] Tuketti: 4000007
+[+000362 ms] [C2        ] A kilidini aldi
+[+000362 ms] [C1        ] A kilidini aldi
+[+000362 ms] [C3        ] A kilidini aldi
+[+000362 ms] [C4        ] A kilidini aldi
+[+000402 ms] [P3        ] Uretti: 3000008
+[+000402 ms] [P3        ] A kilidini aldi
+[+000402 ms] [P3        ] Tampon A <- 3000008 yazildi (doluluk: 1/5)
+[+000402 ms] [P2        ] Uretti: 2000008
+[+000402 ms] [P3        ] A kilidini birakti
+[+000402 ms] [P2        ] A kilidini aldi
+[+000402 ms] [P2        ] Tampon A <- 2000008 yazildi (doluluk: 2/5)
+[+000402 ms] [P4        ] Uretti: 4000008
+[+000402 ms] [P2        ] A kilidini birakti
+[+000402 ms] [C5        ] Tampon A -> 3000008 okundu (doluluk: 1/5)
+[+000402 ms] [C5        ] A kilidini birakti
+[+000402 ms] [C5        ] Tuketti: 3000008
+[+000402 ms] [P4        ] A kilidini aldi
+[+000402 ms] [P4        ] Tampon A <- 4000008 yazildi (doluluk: 2/5)
+[+000402 ms] [P4        ] A kilidini birakti
+[+000402 ms] [C7        ] Tampon A -> 2000008 okundu (doluluk: 1/5)
+[+000402 ms] [C7        ] A kilidini birakti
+[+000402 ms] [P1        ] Uretti: 1000008
+[+000402 ms] [P1        ] A kilidini aldi
+[+000402 ms] [P1        ] Tampon A <- 1000008 yazildi (doluluk: 2/5)
+[+000402 ms] [C7        ] Tuketti: 2000008
+[+000402 ms] [P1        ] A kilidini birakti
+[+000402 ms] [C9        ] Tampon A -> 4000008 okundu (doluluk: 1/5)
+[+000402 ms] [C9        ] A kilidini birakti
+[+000402 ms] [C9        ] Tuketti: 4000008
+[+000403 ms] [C6        ] Tampon A -> 1000008 okundu (doluluk: 0/5)
+[+000403 ms] [C6        ] A kilidini birakti
+[+000403 ms] [C6        ] Tuketti: 1000008
+[+000412 ms] [C5        ] A kilidini aldi
+[+000413 ms] [C9        ] A kilidini aldi
+[+000413 ms] [C6        ] A kilidini aldi
+[+000413 ms] [C7        ] A kilidini aldi
+[+000452 ms] [P3        ] Uretti: 3000009
+[+000452 ms] [P3        ] A kilidini aldi
+[+000452 ms] [P3        ] Tampon A <- 3000009 yazildi (doluluk: 1/5)
+[+000452 ms] [P3        ] A kilidini birakti
+[+000452 ms] [P2        ] Uretti: 2000009
+[+000452 ms] [P2        ] A kilidini aldi
+[+000452 ms] [P2        ] Tampon A <- 2000009 yazildi (doluluk: 2/5)
+[+000452 ms] [P2        ] A kilidini birakti
+[+000452 ms] [C1        ] Tampon A -> 3000009 okundu (doluluk: 1/5)
+[+000452 ms] [C1        ] A kilidini birakti
+[+000452 ms] [C1        ] Tuketti: 3000009
+[+000453 ms] [P1        ] Uretti: 1000009
+[+000453 ms] [P1        ] A kilidini aldi
+[+000453 ms] [P1        ] Tampon A <- 1000009 yazildi (doluluk: 2/5)
+[+000453 ms] [P4        ] Uretti: 4000009
+[+000453 ms] [P1        ] A kilidini birakti
+[+000453 ms] [C2        ] Tampon A -> 2000009 okundu (doluluk: 1/5)
+[+000453 ms] [C2        ] A kilidini birakti
+[+000453 ms] [C2        ] Tuketti: 2000009
+[+000453 ms] [C3        ] Tampon A -> 1000009 okundu (doluluk: 0/5)
+[+000453 ms] [C3        ] A kilidini birakti
+[+000453 ms] [C3        ] Tuketti: 1000009
+[+000453 ms] [P4        ] A kilidini aldi
+[+000453 ms] [P4        ] Tampon A <- 4000009 yazildi (doluluk: 1/5)
+[+000453 ms] [P4        ] A kilidini birakti
+[+000453 ms] [C4        ] Tampon A -> 4000009 okundu (doluluk: 0/5)
+[+000453 ms] [C4        ] A kilidini birakti
+[+000453 ms] [C4        ] Tuketti: 4000009
+[+000463 ms] [C1        ] A kilidini aldi
+[+000463 ms] [C3        ] A kilidini aldi
+
+... (37889 satir kisaltildi; tam cikti: tam_loglar.zip icinde deney4.txt) ...
+
+[+059944 ms] [C3        ] Tampon A -> 4001193 okundu (doluluk: 1/5)
+[+059944 ms] [C3        ] A kilidini birakti
+[+059944 ms] [C4        ] Tampon A -> 3001193 okundu (doluluk: 0/5)
+[+059944 ms] [P1        ] Uretti: 1001193
+[+059944 ms] [C4        ] A kilidini birakti
+[+059944 ms] [C3        ] Tuketti: 4001193
+[+059944 ms] [C4        ] Tuketti: 3001193
+[+059944 ms] [P1        ] A kilidini aldi
+[+059944 ms] [P1        ] Tampon A <- 1001193 yazildi (doluluk: 1/5)
+[+059944 ms] [P1        ] A kilidini birakti
+[+059944 ms] [C1        ] Tampon A -> 1001193 okundu (doluluk: 0/5)
+[+059944 ms] [C1        ] A kilidini birakti
+[+059944 ms] [C1        ] Tuketti: 1001193
+[+059944 ms] [P2        ] A kilidini aldi
+[+059944 ms] [P2        ] Tampon A <- 2001193 yazildi (doluluk: 1/5)
+[+059945 ms] [P2        ] A kilidini birakti
+[+059945 ms] [C2        ] Tampon A -> 2001193 okundu (doluluk: 0/5)
+[+059945 ms] [C2        ] A kilidini birakti
+[+059945 ms] [C2        ] Tuketti: 2001193
+[+059955 ms] [C3        ] A kilidini aldi
+[+059955 ms] [C1        ] A kilidini aldi
+[+059955 ms] [C4        ] A kilidini aldi
+[+059955 ms] [C2        ] A kilidini aldi
+[+059994 ms] [P4        ] Uretti: 4001194
+[+059994 ms] [P4        ] A kilidini aldi
+[+059994 ms] [P4        ] Tampon A <- 4001194 yazildi (doluluk: 1/5)
+[+059994 ms] [P4        ] A kilidini birakti
+[+059995 ms] [P3        ] Uretti: 3001194
+[+059995 ms] [P1        ] Uretti: 1001194
+[+059995 ms] [P2        ] Uretti: 2001194
+[+059995 ms] [C8        ] Tampon A -> 4001194 okundu (doluluk: 0/5)
+[+059995 ms] [C8        ] A kilidini birakti
+[+059995 ms] [C8        ] Tuketti: 4001194
+[+059995 ms] [P1        ] A kilidini aldi
+[+059995 ms] [P1        ] Tampon A <- 1001194 yazildi (doluluk: 1/5)
+[+059995 ms] [P1        ] A kilidini birakti
+[+059995 ms] [P3        ] A kilidini aldi
+[+059995 ms] [P3        ] Tampon A <- 3001194 yazildi (doluluk: 2/5)
+[+059995 ms] [P3        ] A kilidini birakti
+[+059995 ms] [C5        ] Tampon A -> 1001194 okundu (doluluk: 1/5)
+[+059995 ms] [C5        ] A kilidini birakti
+[+059995 ms] [C5        ] Tuketti: 1001194
+[+059995 ms] [C9        ] Tampon A -> 3001194 okundu (doluluk: 0/5)
+[+059995 ms] [C9        ] A kilidini birakti
+[+059995 ms] [C9        ] Tuketti: 3001194
+[+059995 ms] [P2        ] A kilidini aldi
+[+059995 ms] [P2        ] Tampon A <- 2001194 yazildi (doluluk: 1/5)
+[+059995 ms] [P2        ] A kilidini birakti
+[+059995 ms] [C6        ] Tampon A -> 2001194 okundu (doluluk: 0/5)
+[+059995 ms] [C6        ] A kilidini birakti
+[+059995 ms] [C6        ] Tuketti: 2001194
+[+059998 ms] [MAIN      ] Simulasyon suresi doldu, is parcaciklari durduruluyor...
+[+059998 ms] [C2        ] A kilidini birakti
+[+059998 ms] [C10       ] A kilidini birakti
+[+059998 ms] [C1        ] A kilidini birakti
+[+059998 ms] [C7        ] A kilidini birakti
+[+059998 ms] [C3        ] A kilidini birakti
+[+059998 ms] [C4        ] A kilidini birakti
+[+060081 ms] [DL-MONITOR] Kilitlenme izleyici durduruldu
+
+================ PERFORMANS ANALIZI RAPORU ================
+Toplam Calisma Suresi         : 60.05 sn
+Toplam Uretilen Oge           : 4776 adet (Verim: 79.54 oge/sn)
+Toplam Tuketilen Oge          : 4776 adet (Verim: 79.54 oge/sn)
+Tampon Bloke Olma Sayisi      : 4782 kez
+Toplam Tampon Bloke Suresi    : 551417 ms
+Ortalama Tampon Bloke Suresi  : 115.31 ms (Maks: 791 ms)
+Kilit Bekleme Sayisi          : 9558 kez
+Ortalama Kilit Bekleme Suresi : 0.03 ms (Toplam: 297 ms)
+Toplam CPU Suresi (Usr+Sys)   : 0.8392 sn (Ort. CPU: %1.40)
+===========================================================
+
+================ KILITLENME ANALIZI OZETI ================
+Tespit edilen kilitlenme olayi : 0  (dakikada 0.00)
+  - Dongusel bekleme (kilit)   : 0
+  - Kapasite kilitlenmesi      : 0
+Kurtarma (kurban geri cekildi) : 0
+
+Kaynak       Istek  Kilit alma  Cekismeli  Oran(%)  Ort.bekl(us)  Maks.bekl  Dolu bkl.  Bos bkl.
+A             9558        9558       1942     20.3          20.8          3          0      4782
+
+Is parc.        Bekleme Toplam bloke(ms)   Ort. bloke(ms)  Maks. bloke(ms)
+P1                 1194             41.2            0.035              0.5
+P2                 1194             43.9            0.037              0.5
+P3                 1194             43.8            0.037              0.5
+C1                 1196          53925.4           45.088             92.6
+P4                 1194             34.2            0.029              0.7
+C2                 1196          53922.0           45.085             91.0
+C3                 1196          53924.1           45.087             91.0
+C4                 1196          53927.3           45.090             91.1
+C5                  776          56064.6           72.248            791.6
+C6                  810          55891.8           69.002            391.2
+C7                  794          55976.8           70.500            591.0
+C8                  780          56040.6           71.847            491.1
+C9                  804          55924.1           69.557            791.5
+C10                 816          55862.9           68.459            291.3
+==========================================================
+[+060081 ms] [MAIN      ] Sistem temiz sekilde sonlandi.
