@@ -46,7 +46,8 @@ static void run_normal(const ThreadConfig *cfg, BoundedBuffer *input, BoundedBuf
 }
 
 /*
- * Tamponun kilidini alir, beklenen sureyi olcer ve olayi loglar.
+ * Tamponun kilidini ister ve beklenen sureyi olcer. Kilit alma/birakma loglarini
+ * deadlock_lock ve deadlock_unlock kendisi basar; burada yalnizca istek loglanir.
  * can_abort true ise izleyici bizi kurban sectiginde false doner (kilit alinmamistir).
  */
 static bool lock_buffer(const ThreadConfig *cfg, BoundedBuffer *buf, bool can_abort)
@@ -56,18 +57,7 @@ static bool lock_buffer(const ThreadConfig *cfg, BoundedBuffer *buf, bool can_ab
     long start = current_time_ms();
     bool locked = deadlock_lock(cfg->id, &buf->mutex, buf->name, can_abort);
     metrics_record_lock_wait(current_time_ms() - start);
-
-    if (locked) {
-        log_event(cfg->id, "%c kilidini aldi", buf->name);
-    }
     return locked;
-}
-
-/* Tamponun kilidini birakir ve olayi loglar. */
-static void unlock_buffer(const ThreadConfig *cfg, BoundedBuffer *buf)
-{
-    log_event(cfg->id, "%c kilidini birakiyor", buf->name);
-    deadlock_unlock(cfg->id, &buf->mutex, buf->name);
 }
 
 /*
@@ -113,14 +103,14 @@ static void run_nested(const ThreadConfig *cfg, BoundedBuffer *input, BoundedBuf
         if (!lock_buffer(cfg, output, true)) {
             /* Kurban secildik: tuttugumuz kilidi birakip donguyu kiriyoruz */
             log_event(cfg->id, "Kurban secildi, geri cekiliyor");
-            unlock_buffer(cfg, input);
+            deadlock_unlock(cfg->id, &input->mutex, input->name);
             worker_sleep_ms(cfg->interval_ms * BACKOFF_PERIODS);
             continue;
         }
 
         transfer_locked(cfg, input, output);
-        unlock_buffer(cfg, output);
-        unlock_buffer(cfg, input);
+        deadlock_unlock(cfg->id, &output->mutex, output->name);
+        deadlock_unlock(cfg->id, &input->mutex, input->name);
 
         /* Kilitler birakildiktan sonra diger is parcaciklarina sira ver */
         worker_sleep_ms(cfg->interval_ms);
