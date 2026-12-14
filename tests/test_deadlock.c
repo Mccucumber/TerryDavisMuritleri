@@ -303,6 +303,14 @@ int main(void)
     /* Testlerin hizli bitmesi icin kisa sureler kullan */
     deadlock_monitor_configure(100, 300, 1000);
 
+    /* Senkronizasyon loglarinin bicimini goster (tek bir al/birak) */
+    printf("\n=== Kilit loglari ornegi ===\n");
+    deadlock_lock("P1", &lock_a, 'A', false);
+    deadlock_unlock("P1", &lock_a, 'A');
+
+    /* Senaryolarda cikti kalabalik olmasin diye kilit loglarini kapat */
+    deadlock_set_lock_logging(false);
+
     failures += scenario_opposite_order();
     failures += scenario_capacity_reports();
     failures += scenario_no_false_alarm();

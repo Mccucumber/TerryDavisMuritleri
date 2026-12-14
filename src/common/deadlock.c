@@ -39,6 +39,7 @@
 
 #include <errno.h>
 #include <pthread.h>
+#include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -126,6 +127,12 @@ static long long g_last_event_us = 0;   /* Son olayin raporlandigi an */
 static long long g_start_us = 0;        /* Izlemenin basladigi an */
 static long long g_latency_total_us = 0;/* Tespit gecikmelerinin toplami */
 static long long g_latency_max_us = 0;  /* En uzun tespit gecikmesi */
+
+/*
+ * deadlock_lock / deadlock_unlock kilit alindi/birakildi loglarini bassin mi?
+ * Her is parcacigi tarafindan kilitsiz okundugu icin atomik tutulur.
+ */
+static atomic_bool g_lock_logging = true;
 
 /* Bekleme grafigi .dot dosyalarinin yazilacagi klasor ("" = yazma) */
 static char g_graph_dir[256] = "";
@@ -514,18 +521,25 @@ bool deadlock_lock(const char *thread_id, pthread_mutex_t *mutex, char resource_
         struct timespec ts;
         abs_time_after_ms(&ts, 20);
         int rc = pthread_mutex_timedlock(mutex, &ts);
-        if (rc == 0) {
-            deadlock_report_acquired(thread_id, resource_name);
-            return true;
-        }
-        if (rc != ETIMEDOUT) {
+        if (rc != 0 && rc != ETIMEDOUT) {
             /* Beklenmeyen hata: zamanli kilit desteklenmiyorsa normal kilide don */
             pthread_mutex_lock(mutex);
+            rc = 0;
+        }
+        if (rc == 0) {
             deadlock_report_acquired(thread_id, resource_name);
+            /* Senkronizasyon logu: kilit alindiktan sonra, hala kritik bolgedeyken */
+            if (atomic_load(&g_lock_logging)) {
+                log_event(thread_id, "%c kilidini aldi", resource_name);
+            }
             return true;
         }
         if (allow_abort && deadlock_should_abort(thread_id)) {
             deadlock_report_unblocked(thread_id); /* Bekleme iptal: kilit alinmadi */
+            if (atomic_load(&g_lock_logging)) {
+                log_event(thread_id, "%c kilidini beklemekten vazgecti (kilitlenme kurtarma)",
+                          resource_name);
+            }
             return false;
         }
     }
@@ -533,8 +547,21 @@ bool deadlock_lock(const char *thread_id, pthread_mutex_t *mutex, char resource_
 
 void deadlock_unlock(const char *thread_id, pthread_mutex_t *mutex, char resource_name)
 {
+    /*
+     * Log kilit birakilmadan ONCE basilir: boylece ayni kilidi hemen ardindan
+     * alan baska bir is parcaciginin "aldi" satiri, bu "birakti" satirindan
+     * once ekrana cikamaz ve loglarin sirasi gercek siraya uyar.
+     */
+    if (atomic_load(&g_lock_logging)) {
+        log_event(thread_id, "%c kilidini birakti", resource_name);
+    }
     deadlock_report_released(thread_id, resource_name);
     pthread_mutex_unlock(mutex);
+}
+
+void deadlock_set_lock_logging(bool enabled)
+{
+    atomic_store(&g_lock_logging, enabled);
 }
 
 int deadlock_cond_wait(const char *thread_id, pthread_cond_t *cond, pthread_mutex_t *mutex,

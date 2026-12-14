@@ -169,6 +169,19 @@ bool deadlock_lock(const char *thread_id, pthread_mutex_t *mutex, char resource_
 void deadlock_unlock(const char *thread_id, pthread_mutex_t *mutex, char resource_name);
 
 /*
+ * deadlock_lock / deadlock_unlock'in senkronizasyon loglarini acar/kapatir
+ * (varsayilan: ACIK). Log bicimi, log_event uzerinden:
+ *     [P1        ] A kilidini aldi
+ *     [P1        ] A kilidini birakti
+ *     [C3        ] B kilidini beklemekten vazgecti (kilitlenme kurtarma)
+ * Kilidi bu fonksiyonlarla alan kodun ayrica ayni logu basmasina gerek yoktur.
+ * Not: deadlock_cond_wait icinde pthread_cond_timedwait'in kilidi gecici olarak
+ * birakip geri almasi loglanmaz; bu, beklemenin bir parcasidir.
+ * Cok yuksek yukte cikti hacmini azaltmak icin false verilebilir.
+ */
+void deadlock_set_lock_logging(bool enabled);
+
+/*
  * Kosul degiskeninde EN FAZLA timeout_ms kadar bekler (tampon dolu/bos).
  * Cagrilmadan once mutex alinmis olmalidir; donuste mutex yine alinmistir.
  * Kosul hala saglanmiyorsa tekrar cagrilmak uzere bir while dongusu icinde
