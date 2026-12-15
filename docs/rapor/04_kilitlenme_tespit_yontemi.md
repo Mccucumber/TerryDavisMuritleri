@@ -229,13 +229,31 @@ olmuştur. Bu değer beklendiği gibi yaklaşık "eşik + bir kontrol aralığı
 kadardır. Varsayılan ayarlarla (eşik 1000 ms, aralık 200 ms) gecikmenin
 1,0–1,2 saniye arasında olması beklenir.
 
-**Deney sonuçları (deneyler çalıştırıldıktan sonra doldurulacak):**
+**Deney sonuçları (60 saniyelik çalıştırmalar, varsayılan ayarlar):**
 
 | Deney | Kilitlenme sayısı | Kilitlenme sıklığı (/dk) | Tür | Ort. tespit gecikmesi | Kurtarma |
 |---|---|---|---|---|---|
-| Deney 3 – Kilitlenme | – | – | Döngüsel bekleme | – | – |
-| Deney 5 – Döngüsel bağımlılık | – | – | Kapasite | – | – |
-| Deney 1, 2, 4 (kontrol) | 0 beklenir | 0 beklenir | – | – | – |
+| Deney 3 – Kilitlenme | 50 | 49,8 | Döngüsel bekleme (50/50) | 1.133,5 ms (1.122–1.193 ms) | 50/50 |
+| Deney 5 – Döngüsel bağımlılık | 0 | 0 | – | – | – |
+| Deney 1, 2, 4 (kontrol) | 0 | 0 | – | – | – |
+
+Deney 3'teki 50 olayın hepsinde izleme modülü aynı döngüyü bulmuştur: C1, A
+kilidini tutarken B'yi; C2 ise B kilidini tutarken A'yı beklemektedir
+(C1 → B → C2 → A → C1). İki tamponun kilidi de bu döngüde tutulduğu için
+diğer yedi iş parçacığı da durmuş ve her olayda 9 iş parçacığının tamamı kalıcı
+olarak bloke raporlanmıştır. Kurban seçimi adil işlemiştir: C1 ve C2 25'er kez
+kurban seçilmiştir. Ölçülen tespit gecikmesi, beklendiği gibi eşik ile bir kontrol
+aralığının toplamı (1,0–1,2 s) kadardır.
+
+Deney 5'te yapı döngüsel olmasına rağmen kilitlenme oluşmamıştır. Üreticiler
+yavaş olduğu ve C9, C10 öğeleri sistemden çıkardığı için tamponlar hiç dolmamış,
+dolayısıyla kapasite kilitlenmesinin koşulu sağlanmamıştır. Modül bu çalışmada
+yanlış alarm vermemiş, ancak B tamponunu bekleyen C5–C8'in 3 saniyeyi aşan
+blokelerini "uzun süredir bloke" uyarısı olarak raporlamıştır. Bu iş parçacıkları
+60 saniye boyunca hiç öğe alamamıştır. Beklenen öğeyi üretecek iş parçacıkları
+çalışmaya devam ettiği için bu bir kilitlenme değil, açlık (starvation) durumudur
+(bkz. Bölüm 6.5). Kilitlenme beklenmeyen Deney 1, 2 ve 4'te de hiçbir yanlış alarm
+verilmemiştir.
 
 ## 4.9 Sınırlamalar
 
