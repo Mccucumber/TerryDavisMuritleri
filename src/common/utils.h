@@ -1,6 +1,6 @@
 #ifndef UTILS_H
 #define UTILS_H
-
+#include <stdatomic.h>
 #include <stdbool.h>
 
 /*
@@ -8,10 +8,10 @@
     loglama fonksiyonları ve ürün sayısı arttırma işlemleri içerir. system_running ifades deney için belirtilen süre
     sonunda başka bir yerde tanımlanmıştır ve false yapılacaktır başka yerde tanımlandığı için extern olarak tanımlanan
     bu değişken aynı zamanda compiler taraafından optimize edili while true yapısına dönüştürülmemesi için
-    volatile etiketiyle yazılmıştır. Methodlar içerisinde mümkün oldukça atomik işlemler yapılmaya çalışılmış,
+    atomic_bool etiketiyle yazılmıştır. Methodlar içerisinde mümkün oldukça atomik işlemler yapılmaya çalışılmış,
     c kütüphanesinin static olan ifadeleri mutex içinde halledilmeye çalışılmıştır.
     */
-extern volatile bool system_running;
+extern atomic_bool system_running;
 
 /* --- Temel Zaman ve Loglama Arayuzu (Mevcut Imzalar Korunmustur) --- */
 void log_event(const char *thread_id, const char *format, ...);

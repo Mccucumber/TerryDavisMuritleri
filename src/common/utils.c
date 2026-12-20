@@ -4,10 +4,10 @@
 #include <stdio.h>
 #include <sys/resource.h>
 #include <sys/time.h>
+#include <stdatomic.h>
 
 /* Sistem calisma durumu bayragi (t suresi doldugunda main.c tarafindan false yapilir) */
-volatile bool system_running = true;
-
+atomic_bool system_running = true;
 /*
  * Loglama ve metrik islemleri icin iki ayri mutex kullanilir.
  * Tek bir kilit kullanilsaydi ekrana yazma (I/O) islemi sirasinda
