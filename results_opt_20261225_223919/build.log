@@ -1,9 +1,0 @@
-gcc -Wall -Wextra -O2 -pthread -Isrc/common -MMD -MP -c src/consumer.c -o src/consumer.o
-gcc -Wall -Wextra -O2 -pthread -Isrc/common -MMD -MP -c src/main.c -o src/main.o
-gcc -Wall -Wextra -O2 -pthread -Isrc/common -MMD -MP -c src/producer.c -o src/producer.o
-gcc -Wall -Wextra -O2 -pthread -Isrc/common -MMD -MP -c src/common/buffer.c -o src/common/buffer.o
-gcc -Wall -Wextra -O2 -pthread -Isrc/common -MMD -MP -c src/common/deadlock.c -o src/common/deadlock.o
-gcc -Wall -Wextra -O2 -pthread -Isrc/common -MMD -MP -c src/common/parser.c -o src/common/parser.o
-gcc -Wall -Wextra -O2 -pthread -Isrc/common -MMD -MP -c src/common/utils.c -o src/common/utils.o
-gcc -Wall -Wextra -O2 -pthread -Isrc/common -MMD -MP -c src/common/worker.c -o src/common/worker.o
-gcc src/consumer.o src/main.o src/producer.o src/common/buffer.o src/common/deadlock.o src/common/parser.o src/common/utils.o src/common/worker.o -o sim_app -pthread
