@@ -1,0 +1,331 @@
+TerryDavisMuritleri (Grup 26) - Terminal Ciktisi
+Ubuntu uzerindeki 60 saniyelik kosulardan alinmistir (rapordaki olcum ortami).
+Her deney icin tam logdan secilmis ornek satirlar ve program sonu ozetleri verilmistir.
+Tam loglar: docs/ciktilar/deney1.log - deney5.log
+
+
+################ deney1 (configs/deney1.cfg) ################
+
+--- Baslangic ---
+[+000000 ms] [MAIN      ] Sistem baslatiliyor: configs/deney1.cfg
+[+000000 ms] [MAIN      ] Yapilandirma yuklendi -> A[6], B[0], Sure: 60 sn, Is parcacigi: 4
+[+000000 ms] [DL-MONITOR] Kilitlenme izleyici basladi (kontrol: 200 ms, esik: 1000 ms)
+[+000000 ms] [C1        ] A kilidini aldi
+
+--- Uretim, tuketim ve kilit olaylari (ornek) ---
+[+000010 ms] [P1        ] Uretti: 1000001
+[+000010 ms] [P2        ] Uretti: 2000001
+[+000021 ms] [P2        ] Uretti: 2000002
+[+000011 ms] [C1        ] Tuketti: 1000001
+[+000011 ms] [C2        ] Tuketti: 2000001
+[+000021 ms] [C1        ] Tuketti: 2000002
+[+000000 ms] [C1        ] A kilidini aldi
+[+000000 ms] [C2        ] A kilidini aldi
+[+000010 ms] [P1        ] A kilidini aldi
+[+000010 ms] [P1        ] A kilidini birakti
+[+000011 ms] [C1        ] A kilidini birakti
+[+000011 ms] [P2        ] A kilidini birakti
+
+================ PERFORMANS ANALIZI RAPORU ================
+Toplam Calisma Suresi         : 60.01 sn
+Toplam Uretilen Oge           : 11728 adet (Verim: 195.44 oge/sn)
+Toplam Tuketilen Oge          : 11727 adet (Verim: 195.42 oge/sn)
+Tampon Bloke Olma Sayisi      : 3941 kez
+Toplam Tampon Bloke Suresi    : 410 ms
+Ortalama Tampon Bloke Suresi  : 0.10 ms (Maks: 11 ms)
+Kilit Bekleme Sayisi          : 23455 kez
+Ortalama Kilit Bekleme Suresi : 0.04 ms (Toplam: 928 ms)
+Toplam CPU Suresi (Usr+Sys)   : 1.7388 sn (Ort. CPU: %2.90)
+===========================================================
+
+================ KILITLENME ANALIZI OZETI ================
+Tespit edilen kilitlenme olayi : 0  (dakikada 0.00)
+  - Dongusel bekleme (kilit)   : 0
+  - Kapasite kilitlenmesi      : 0
+Kurtarma (kurban geri cekildi) : 0
+
+Kaynak       Istek  Kilit alma  Cekismeli  Oran(%)  Ort.bekl(us)  Maks.bekl  Dolu bkl.  Bos bkl.
+A            23455       23455       4218     18.0          19.0          3          0      3941
+
+Is parc.        Bekleme Toplam bloke(ms)   Ort. bloke(ms)  Maks. bloke(ms)
+P1                 5864            163.2            0.028              0.4
+P2                 5864            160.7            0.027              0.5
+C1                 7875            267.0            0.034             10.1
+C2                 7793            269.0            0.035             10.1
+==========================================================
+[+060030 ms] [MAIN      ] Sistem temiz sekilde sonlandi.
+
+
+################ deney2 (configs/deney2.cfg) ################
+
+--- Baslangic ---
+[+000000 ms] [MAIN      ] Sistem baslatiliyor: configs/deney2.cfg
+[+000006 ms] [MAIN      ] Yapilandirma yuklendi -> A[20], B[0], Sure: 60 sn, Is parcacigi: 20
+[+000000 ms] [DL-MONITOR] Kilitlenme izleyici basladi (kontrol: 200 ms, esik: 1000 ms)
+[+000000 ms] [C1        ] A kilidini aldi
+
+--- Uretim, tuketim ve kilit olaylari (ornek) ---
+[+000010 ms] [P5        ] Uretti: 5000001
+[+000010 ms] [P4        ] Uretti: 4000001
+[+000010 ms] [P10       ] Uretti: 10000001
+[+000010 ms] [C2        ] Tuketti: 5000001
+[+000010 ms] [C5        ] Tuketti: 9000001
+[+000010 ms] [C6        ] Tuketti: 4000001
+[+000000 ms] [C1        ] A kilidini aldi
+[+000000 ms] [C2        ] A kilidini aldi
+[+000000 ms] [C3        ] A kilidini aldi
+[+000010 ms] [P5        ] A kilidini birakti
+[+000010 ms] [P9        ] A kilidini birakti
+[+000010 ms] [C2        ] A kilidini birakti
+
+================ PERFORMANS ANALIZI RAPORU ================
+Toplam Calisma Suresi         : 60.01 sn
+Toplam Uretilen Oge           : 59136 adet (Verim: 985.44 oge/sn)
+Toplam Tuketilen Oge          : 59134 adet (Verim: 985.40 oge/sn)
+Tampon Bloke Olma Sayisi      : 4009 kez
+Toplam Tampon Bloke Suresi    : 545 ms
+Ortalama Tampon Bloke Suresi  : 0.14 ms (Maks: 10 ms)
+Kilit Bekleme Sayisi          : 118270 kez
+Ortalama Kilit Bekleme Suresi : 0.03 ms (Toplam: 3019 ms)
+Toplam CPU Suresi (Usr+Sys)   : 5.0666 sn (Ort. CPU: %8.44)
+===========================================================
+
+================ KILITLENME ANALIZI OZETI ================
+Tespit edilen kilitlenme olayi : 0  (dakikada 0.00)
+  - Dongusel bekleme (kilit)   : 0
+  - Kapasite kilitlenmesi      : 0
+Kurtarma (kurban geri cekildi) : 0
+
+Kaynak       Istek  Kilit alma  Cekismeli  Oran(%)  Ort.bekl(us)  Maks.bekl  Dolu bkl.  Bos bkl.
+A           118270      118270      14381     12.2          13.2         19          0      4009
+
+Is parc.        Bekleme Toplam bloke(ms)   Ort. bloke(ms)  Maks. bloke(ms)
+P1                 5908             85.4            0.014              1.6
+P4                 5921             68.7            0.012              1.2
+P5                 5913             75.3            0.013              1.2
+P6                 5917             72.0            0.012              1.5
+P2                 5925             64.5            0.011              1.2
+P7                 5903            117.9            0.020              1.3
+P8                 5908             89.2            0.015              1.5
+P3                 5913             95.0            0.016              1.3
+P9                 5917             74.6            0.013              1.0
+P10                5911             91.8            0.016              1.1
+C1                 6421            141.9            0.022             10.3
+C2                 6240            136.4            0.022             10.2
+C3                 6364            141.9            0.022             10.3
+C4                 6356            129.9            0.020             10.3
+C5                 6280            110.5            0.018             10.2
+C6                 6248            111.8            0.018             10.2
+C7                 6258            117.5            0.019             10.2
+C8                 6284            116.3            0.019             10.2
+C9                 6254            110.1            0.018             10.3
+C10                6438            130.2            0.020             10.2
+==========================================================
+[+060024 ms] [MAIN      ] Sistem temiz sekilde sonlandi.
+
+
+################ deney3 (configs/deney3.cfg) ################
+
+--- Baslangic ---
+[+000000 ms] [MAIN      ] Sistem baslatiliyor: configs/deney3.cfg
+[+000005 ms] [MAIN      ] Yapilandirma yuklendi -> A[5], B[5], Sure: 60 sn, Is parcacigi: 9
+[+000000 ms] [DL-MONITOR] Kilitlenme izleyici basladi (kontrol: 200 ms, esik: 1000 ms)
+[+000000 ms] [C2        ] B kilidini istiyor
+
+--- Uretim, tuketim ve kilit olaylari (ornek) ---
+[+000010 ms] [P1        ] Uretti: 1000001
+[+000010 ms] [P4        ] Uretti: 4000001
+[+000010 ms] [P3        ] Uretti: 3000001
+[+001221 ms] [C3        ] Tuketti: 2000001
+[+001221 ms] [C4        ] Tuketti: 1000001
+[+001221 ms] [C5        ] Tuketti: 3000001
+[+000000 ms] [C2        ] B kilidini aldi
+[+000000 ms] [C1        ] A kilidini aldi
+[+001221 ms] [C3        ] A kilidini aldi
+[+001221 ms] [C1        ] A kilidini birakti
+[+001221 ms] [P2        ] A kilidini birakti
+[+001221 ms] [C3        ] A kilidini birakti
+
+--- Ilk kilitlenme tespiti ---
+[+001204 ms] [DL-MONITOR] !!! KILITLENME TESPIT EDILDI (#1) - 9 is parcacigi kalici olarak bloke
+[+001204 ms] [DL-MONITOR]     Tur: Dongusel bekleme (kilitler zit sirada alinmis)
+[+001204 ms] [DL-MONITOR]     Tespit gecikmesi: 1193 ms (kilitlenme olustuktan sonra)
+[+001204 ms] [DL-MONITOR]     Bekleme grafigi:
+[+001204 ms] [DL-MONITOR]       P1: A kilidini bekliyor (1193 ms) -> sahibi C1
+[+001204 ms] [DL-MONITOR]       P3: B kilidini bekliyor (1193 ms) -> sahibi C2
+[+001204 ms] [DL-MONITOR]       P4: B kilidini bekliyor (1193 ms) -> sahibi C2
+[+001204 ms] [DL-MONITOR]       C2: A kilidini bekliyor (1193 ms) -> sahibi C1
+[+001204 ms] [DL-MONITOR]       C1: B kilidini bekliyor (1193 ms) -> sahibi C2
+[+001204 ms] [DL-MONITOR]       P2: A kilidini bekliyor (1193 ms) -> sahibi C1
+[+001204 ms] [DL-MONITOR]       C3: A kilidini bekliyor (1203 ms) -> sahibi C1
+[+001204 ms] [DL-MONITOR]       C4: A kilidini bekliyor (1203 ms) -> sahibi C1
+[+001204 ms] [DL-MONITOR]       C5: B kilidini bekliyor (1203 ms) -> sahibi C2
+[+001204 ms] [DL-MONITOR]     Dongu: C1 -(B)-> C2 -(A)-> C1
+[+001204 ms] [DL-MONITOR]     Kurtarma: C1 kurban secildi, kilitlerini birakip yeniden denemesi istendi
+
+================ PERFORMANS ANALIZI RAPORU ================
+Toplam Calisma Suresi         : 60.23 sn
+Toplam Uretilen Oge           : 697 adet (Verim: 11.57 oge/sn)
+Toplam Tuketilen Oge          : 687 adet (Verim: 11.41 oge/sn)
+Tampon Bloke Olma Sayisi      : 159 kez
+Toplam Tampon Bloke Suresi    : 55037 ms
+Ortalama Tampon Bloke Suresi  : 346.14 ms (Maks: 2384 ms)
+Kilit Bekleme Sayisi          : 1663 kez
+Ortalama Kilit Bekleme Suresi : 281.52 ms (Toplam: 468168 ms)
+Toplam CPU Suresi (Usr+Sys)   : 1.2920 sn (Ort. CPU: %2.15)
+===========================================================
+
+================ KILITLENME ANALIZI OZETI ================
+Tespit edilen kilitlenme olayi : 50  (dakikada 49.78)
+  - Dongusel bekleme (kilit)   : 50
+  - Kapasite kilitlenmesi      : 0
+Kurtarma (kurban geri cekildi) : 50
+Tespit gecikmesi               : ort. 1133.8 ms, en fazla 1193.7 ms
+
+Kaynak       Istek  Kilit alma  Cekismeli  Oran(%)  Ort.bekl(us)  Maks.bekl  Dolu bkl.  Bos bkl.
+A             1005         980        529     52.6      274525.7          5         57         3
+B              658         633        342     52.0      292139.3          4         98         1
+
+Is parc.        Bekleme Toplam bloke(ms)   Ort. bloke(ms)  Maks. bloke(ms)
+P1                  221          58227.6          263.473           1210.9
+P3                  182          58860.0          323.406           2383.1
+P4                  167          59033.8          353.496           1232.2
+C2                  200          57229.9          286.150           1210.8
+C1                  196          57231.1          291.995           1210.5
+P2                  224          58267.9          260.125           1210.7
+C3                  208          58126.9          279.456           1220.6
+C4                  214          58076.8          271.387           1220.6
+C5                  210          58104.6          276.688           1220.9
+==========================================================
+[+060259 ms] [MAIN      ] Sistem temiz sekilde sonlandi.
+
+
+################ deney4 (configs/deney4.cfg) ################
+
+--- Baslangic ---
+[+000000 ms] [MAIN      ] Sistem baslatiliyor: configs/deney4.cfg
+[+000005 ms] [MAIN      ] Yapilandirma yuklendi -> A[5], B[0], Sure: 60 sn, Is parcacigi: 14
+[+000000 ms] [DL-MONITOR] Kilitlenme izleyici basladi (kontrol: 200 ms, esik: 1000 ms)
+[+000000 ms] [C1        ] A kilidini aldi
+
+--- Uretim, tuketim ve kilit olaylari (ornek) ---
+[+000050 ms] [P2        ] Uretti: 2000001
+[+000050 ms] [P3        ] Uretti: 3000001
+[+000050 ms] [P1        ] Uretti: 1000001
+[+000050 ms] [C1        ] Tuketti: 2000001
+[+000050 ms] [C2        ] Tuketti: 3000001
+[+000051 ms] [C7        ] Tuketti: 4000001
+[+000000 ms] [C1        ] A kilidini aldi
+[+000000 ms] [C3        ] A kilidini aldi
+[+000000 ms] [C2        ] A kilidini aldi
+[+000050 ms] [P2        ] A kilidini birakti
+[+000050 ms] [C1        ] A kilidini birakti
+[+000050 ms] [P3        ] A kilidini birakti
+
+--- Uzun sure bloke uyarisi (ornek) ---
+[+003012 ms] [DL-MONITOR] UYARI: C8, 3011 ms'dir bloke (A tamponu BOS, veri bekliyor); bekledikleri hala calisiyor
+[+003012 ms] [DL-MONITOR] UYARI: C10, 3011 ms'dir bloke (A tamponu BOS, veri bekliyor); bekledikleri hala calisiyor
+
+================ PERFORMANS ANALIZI RAPORU ================
+Toplam Calisma Suresi         : 60.01 sn
+Toplam Uretilen Oge           : 4772 adet (Verim: 79.51 oge/sn)
+Toplam Tuketilen Oge          : 4772 adet (Verim: 79.51 oge/sn)
+Tampon Bloke Olma Sayisi      : 4665 kez
+Toplam Tampon Bloke Suresi    : 551068 ms
+Ortalama Tampon Bloke Suresi  : 118.13 ms (Maks: 13219 ms)
+Kilit Bekleme Sayisi          : 9554 kez
+Ortalama Kilit Bekleme Suresi : 0.03 ms (Toplam: 325 ms)
+Toplam CPU Suresi (Usr+Sys)   : 1.1000 sn (Ort. CPU: %1.83)
+===========================================================
+
+================ KILITLENME ANALIZI OZETI ================
+Tespit edilen kilitlenme olayi : 0  (dakikada 0.00)
+  - Dongusel bekleme (kilit)   : 0
+  - Kapasite kilitlenmesi      : 0
+Kurtarma (kurban geri cekildi) : 0
+
+Kaynak       Istek  Kilit alma  Cekismeli  Oran(%)  Ort.bekl(us)  Maks.bekl  Dolu bkl.  Bos bkl.
+A             9554        9554       1432     15.0          15.3          3          0      4665
+
+Is parc.        Bekleme Toplam bloke(ms)   Ort. bloke(ms)  Maks. bloke(ms)
+P1                 1193             21.5            0.018              0.5
+P2                 1193             22.1            0.019              0.4
+P3                 1193             18.8            0.016              0.4
+P4                 1193             29.2            0.025              5.7
+C1                 1181          53890.2           45.631            180.8
+C3                  875          55502.2           63.431            391.7
+C2                 1183          53883.7           45.548            180.8
+C5                  765          56051.7           73.270            691.7
+C7                  897          55370.4           61.728            491.4
+C6                 1176          53898.0           45.832            180.9
+C4                  876          55475.3           63.328            481.9
+C8                  733          56219.7           76.698          13218.4
+C10                 582          56987.6           97.917          12012.7
+C9                 1179          53901.4           45.718            180.9
+==========================================================
+[+060017 ms] [MAIN      ] Sistem temiz sekilde sonlandi.
+
+
+################ deney5 (configs/deney5.cfg) ################
+
+--- Baslangic ---
+[+000000 ms] [MAIN      ] Sistem baslatiliyor: configs/deney5.cfg
+[+000005 ms] [MAIN      ] Yapilandirma yuklendi -> A[5], B[5], Sure: 60 sn, Is parcacigi: 12
+[+000000 ms] [DL-MONITOR] Kilitlenme izleyici basladi (kontrol: 200 ms, esik: 1000 ms)
+[+000000 ms] [C1        ] A kilidini aldi
+
+--- Uretim, tuketim ve kilit olaylari (ornek) ---
+[+000100 ms] [P1        ] Uretti: 1000001
+[+000100 ms] [P2        ] Uretti: 2000001
+[+000201 ms] [P1        ] Uretti: 1000002
+[+000101 ms] [C2        ] Tuketti: 1000001
+[+000101 ms] [C10       ] Tuketti: 2000001
+[+000111 ms] [C5        ] Tuketti: 1000002
+[+000000 ms] [C1        ] A kilidini aldi
+[+000000 ms] [C2        ] A kilidini aldi
+[+000000 ms] [C6        ] B kilidini aldi
+[+000100 ms] [P1        ] A kilidini birakti
+[+000101 ms] [C2        ] A kilidini birakti
+[+000101 ms] [P2        ] A kilidini birakti
+
+--- Uzun sure bloke uyarisi (ornek) ---
+[+003011 ms] [DL-MONITOR] UYARI: C3, 3010 ms'dir bloke (B tamponu BOS, veri bekliyor); bekledikleri hala calisiyor
+[+003011 ms] [DL-MONITOR] UYARI: C4, 3010 ms'dir bloke (B tamponu BOS, veri bekliyor); bekledikleri hala calisiyor
+
+================ PERFORMANS ANALIZI RAPORU ================
+Toplam Calisma Suresi         : 60.06 sn
+Toplam Uretilen Oge           : 3732 adet (Verim: 62.13 oge/sn)
+Toplam Tuketilen Oge          : 3732 adet (Verim: 62.13 oge/sn)
+Tampon Bloke Olma Sayisi      : 3462 kez
+Toplam Tampon Bloke Suresi    : 561748 ms
+Ortalama Tampon Bloke Suresi  : 162.26 ms (Maks: 30749 ms)
+Kilit Bekleme Sayisi          : 7474 kez
+Ortalama Kilit Bekleme Suresi : 0.01 ms (Toplam: 97 ms)
+Toplam CPU Suresi (Usr+Sys)   : 0.8507 sn (Ort. CPU: %1.42)
+===========================================================
+
+================ KILITLENME ANALIZI OZETI ================
+Tespit edilen kilitlenme olayi : 0  (dakikada 0.00)
+  - Dongusel bekleme (kilit)   : 0
+  - Kapasite kilitlenmesi      : 0
+Kurtarma (kurban geri cekildi) : 0
+
+Kaynak       Istek  Kilit alma  Cekismeli  Oran(%)  Ort.bekl(us)  Maks.bekl  Dolu bkl.  Bos bkl.
+A             4932        4932        157      3.2           3.0          2          0      2270
+B             2542        2542         33      1.3           1.7          1          0      1192
+
+Is parc.        Bekleme Toplam bloke(ms)   Ort. bloke(ms)  Maks. bloke(ms)
+P1                  598              3.1            0.005              0.2
+P2                  598              0.5            0.001              0.1
+C1                 1863          53405.7           28.667            180.3
+C2                 1821          53587.0           29.427            200.7
+C6                 1547          54637.3           35.318           1202.4
+C3                  141          59498.1          421.973          30749.2
+C4                  651          57721.5           88.666          10856.0
+C5                 1148          56011.0           48.790           4891.9
+C9                 1175          53788.5           45.777            259.8
+C8                   64          59784.9          934.139          18729.2
+C7                  183          59375.2          324.455          20595.9
+C10                1147          53956.4           47.041            259.6
+==========================================================
+[+060075 ms] [MAIN      ] Sistem temiz sekilde sonlandi.

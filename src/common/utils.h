@@ -23,7 +23,8 @@ void print_performance_report(FILE *out, double elapsed_sec);
 /* Acildiktan sonra log_event ekrana degil bu dosyaya yazar ("HATA" ile
    baslayan mesajlar ekrana da basilir). Basarida 0, hatada -1 dondurur. */
 int log_open_file(const char *path);
-/* true iken log satirlari dosyaya ek olarak ekrana da yazilir */
+/* true iken CAGIRAN is parcaciginin log satirlari dosyaya ek olarak ekrana da
+   yazilir; diger is parcaciklarini etkilemez */
 void log_set_echo(bool echo);
 void log_close_file(void);
 /* Acik log dosyasi; yoksa NULL */

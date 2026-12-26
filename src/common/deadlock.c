@@ -833,6 +833,13 @@ static void report_deadlock(uint64_t mask, long long now)
     int cycle_len = find_lock_cycle(mask, cycle);
 
     g_deadlock_count++;
+
+    /* Ilk olay, tespit aninda kullaniciya ekranda da gosterilir */
+    const bool show = (g_deadlock_count == 1);
+    if (show) {
+        log_set_echo(true);
+    }
+
     if (cycle_len > 0) {
         g_lock_cycle_count++;
     } else {
@@ -919,6 +926,11 @@ static void report_deadlock(uint64_t mask, long long now)
         } else {
             log_event(MON_ID, "    Kurtarma yapilamadi: dongudeki hicbir is parcacigi geri cekilmeyi desteklemiyor");
         }
+    }
+
+    if (show) {
+        log_event(MON_ID, "    (Sonraki olaylar log dosyasina yazilir, sayilari ozette verilir)");
+        log_set_echo(false);
     }
 }
 

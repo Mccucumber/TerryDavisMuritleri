@@ -19,7 +19,8 @@ static pthread_mutex_t g_metrics_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 /* Log dosyasi (NULL ise loglar ekrana yazilir), g_log_mutex ile korunur */
 static FILE *g_log_file = NULL;
-static bool g_log_echo = false;
+/* Is parcacigina ozel: yalnizca yanki isteyen parcacigin satirlari ekrana gider */
+static _Thread_local bool g_log_echo = false;
 
 /* Simulasyon baslangic zamani (milisaniye) */
 static long g_start_time_ms = 0;

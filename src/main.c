@@ -5,7 +5,8 @@
  * Yapilandirma dosyasini okur, A ve B sinirli tamponlarini olusturur,
  * kilitlenme izleyiciyi ve tum uretici/tuketici/hibrit is parcaciklarini
  * baslatir; t suresi doldugunda guvenli kapanis yaparak performans ve
- * kilitlenme raporlarini ekrana basar.
+ * kilitlenme raporlarini ekrana basar. Ayrintili olay kayitlari
+ * docs/ciktilar klasorundeki log dosyasina yazilir (--verbose ile ekrana).
  */
 
 
@@ -24,7 +25,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define LOG_DIR "runs"
+#define LOG_DIR "docs/ciktilar"
 
 /* Is Grubu 2 tarafindan producer.c ve consumer.c icinde tanimlanan rutinler */
 extern void* producer_routine(void *arg);
