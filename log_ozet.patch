@@ -1,0 +1,443 @@
+diff --git a/.gitignore b/.gitignore
+index b0ddb9a..41646d7 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -9,3 +9,6 @@ sim_app
+ .DS_Store
+ .vscode/
+ .idea/
++
++# Calistirma loglari (buyuk dosyalar)
++runs/*.log
+diff --git a/README.md b/README.md
+index a1550bd..ded1acc 100644
+--- a/README.md
++++ b/README.md
+@@ -59,10 +59,12 @@ make run CFG=configs/deney3.cfg       # istenen yapılandırmayla çalıştırı
+ make clean                            # derleme çıktılarını siler
+ ```
+ 
+-Çıktıyı dosyaya kaydetmek için:
++Ekrana yalnızca performans ve kilitlenme özetleri (ve varsa hatalar) basılır. Tüm loglar, sonunda özetle birlikte, `runs/<yapılandırma adı>_<tarih_saat>.log` dosyasına yazılır.
++
++Tüm logları ekranda görmek için:
+ 
+ ```sh
+-./sim_app configs/deney1.cfg > deney1.txt 2>&1
++./sim_app --verbose configs/deney1.cfg
+ ```
+ 
+ ## Yapılandırma Dosyası
+diff --git a/run_and_pack.sh b/run_and_pack.sh
+index 9c19304..de00cb5 100755
+--- a/run_and_pack.sh
++++ b/run_and_pack.sh
+@@ -59,7 +59,7 @@ for t in $(seq 1 "$NUM_RUNS"); do
+     echo -n "[${total_runs}] test${t}/${name} ... "
+     start_ts="$(date +%s)"
+     rc=0
+-    timeout --preserve-status "${TIMEOUT_SEC}" "$BIN" "$cfg" > "$log_file" 2>&1 || rc=$?
++    timeout --preserve-status "${TIMEOUT_SEC}" "$BIN" --verbose "$cfg" > "$log_file" 2>&1 || rc=$?
+     end_ts="$(date +%s)"
+     elapsed=$((end_ts - start_ts))
+ 
+diff --git a/src/common/deadlock.c b/src/common/deadlock.c
+index f93cb29..60af12e 100644
+--- a/src/common/deadlock.c
++++ b/src/common/deadlock.c
+@@ -1044,45 +1044,50 @@ static void print_contention_status(void)
+ }
+ 
+ void deadlock_print_summary(void)
++{
++    deadlock_write_summary(stdout);
++}
++
++void deadlock_write_summary(FILE *out)
+ {
+     pthread_mutex_lock(&g_lock);
+     double elapsed_min = (double)(now_us() - g_start_us) / 60000000.0;
+ 
+-    printf("\n================ KILITLENME ANALIZI OZETI ================\n");
+-    printf("Tespit edilen kilitlenme olayi : %d", g_deadlock_count);
++    fprintf(out, "\n================ KILITLENME ANALIZI OZETI ================\n");
++    fprintf(out, "Tespit edilen kilitlenme olayi : %d", g_deadlock_count);
+     if (elapsed_min > 0.0) {
+-        printf("  (dakikada %.2f)", (double)g_deadlock_count / elapsed_min);
++        fprintf(out, "  (dakikada %.2f)", (double)g_deadlock_count / elapsed_min);
+     }
+-    printf("\n  - Dongusel bekleme (kilit)   : %d\n", g_lock_cycle_count);
+-    printf("  - Kapasite kilitlenmesi      : %d\n", g_capacity_count);
+-    printf("Kurtarma (kurban geri cekildi) : %d\n", g_recovery_count);
++    fprintf(out, "\n  - Dongusel bekleme (kilit)   : %d\n", g_lock_cycle_count);
++    fprintf(out, "  - Kapasite kilitlenmesi      : %d\n", g_capacity_count);
++    fprintf(out, "Kurtarma (kurban geri cekildi) : %d\n", g_recovery_count);
+     if (g_deadlock_count > 0) {
+-        printf("Tespit gecikmesi               : ort. %.1f ms, en fazla %.1f ms\n",
++        fprintf(out, "Tespit gecikmesi               : ort. %.1f ms, en fazla %.1f ms\n",
+                (double)g_latency_total_us / 1000.0 / (double)g_deadlock_count,
+                (double)g_latency_max_us / 1000.0);
+     }
+ 
+-    printf("\n%-7s %10s %11s %10s %8s %13s %10s %10s %9s\n", "Kaynak", "Istek", "Kilit alma",
++    fprintf(out, "\n%-7s %10s %11s %10s %8s %13s %10s %10s %9s\n", "Kaynak", "Istek", "Kilit alma",
+            "Cekismeli", "Oran(%)", "Ort.bekl(us)", "Maks.bekl", "Dolu bkl.", "Bos bkl.");
+     for (int r = 0; r < g_res_count; r++) {
+         const DlResource *res = &g_res[r];
+         double pct = res->requests > 0 ? 100.0 * (double)res->contended / (double)res->requests : 0.0;
+         double avg = res->requests > 0 ? (double)res->total_wait_us / (double)res->requests : 0.0;
+-        printf("%-7c %10ld %11ld %10ld %8.1f %13.1f %10d %10ld %9ld\n", res->name, res->requests,
++        fprintf(out, "%-7c %10ld %11ld %10ld %8.1f %13.1f %10d %10ld %9ld\n", res->name, res->requests,
+                res->acquisitions, res->contended, pct, avg, res->max_waiting,
+                res->full_blocks, res->empty_blocks);
+     }
+ 
+-    printf("\n%-10s %12s %16s %16s %16s\n", "Is parc.", "Bekleme", "Toplam bloke(ms)",
++    fprintf(out, "\n%-10s %12s %16s %16s %16s\n", "Is parc.", "Bekleme", "Toplam bloke(ms)",
+            "Ort. bloke(ms)", "Maks. bloke(ms)");
+     for (int i = 0; i < g_thread_count; i++) {
+         const DlThread *t = &g_threads[i];
+         double avg = t->wait_count > 0 ? (double)t->total_blocked_us / 1000.0 / (double)t->wait_count : 0.0;
+-        printf("%-10s %12ld %16.1f %16.3f %16.1f\n", t->id, t->wait_count,
++        fprintf(out, "%-10s %12ld %16.1f %16.3f %16.1f\n", t->id, t->wait_count,
+                (double)t->total_blocked_us / 1000.0, avg, (double)t->max_blocked_us / 1000.0);
+     }
+-    printf("==========================================================\n");
+-    fflush(stdout);
++    fprintf(out, "==========================================================\n");
++    fflush(out);
+     pthread_mutex_unlock(&g_lock);
+ }
+ 
+diff --git a/src/common/deadlock.h b/src/common/deadlock.h
+index d34ebc4..010c5db 100644
+--- a/src/common/deadlock.h
++++ b/src/common/deadlock.h
+@@ -73,6 +73,7 @@
+ 
+ #include <pthread.h>
+ #include <stdbool.h>
++#include <stdio.h>
+ 
+ /* Izlenebilecek en fazla is parcacigi ve kaynak (tampon) sayisi */
+ #define DL_MAX_THREADS   64
+@@ -217,5 +218,7 @@ double deadlock_get_avg_detection_ms(void);
+ 
+ /* Kilitlenme sayilari, kaynak cekismesi ve bloke sureleri ozetini basar. */
+ void deadlock_print_summary(void);
++/* Ayni ozeti verilen akisa (ekran veya dosya) yazar */
++void deadlock_write_summary(FILE *out);
+ 
+ #endif /* DEADLOCK_H */
+diff --git a/src/common/utils.c b/src/common/utils.c
+index 9608a5b..2c89afc 100644
+--- a/src/common/utils.c
++++ b/src/common/utils.c
+@@ -2,6 +2,7 @@
+ #include <pthread.h>
+ #include <stdarg.h>
+ #include <stdio.h>
++#include <string.h>
+ #include <sys/resource.h>
+ #include <sys/time.h>
+ #include <stdatomic.h>
+@@ -16,6 +17,10 @@ atomic_bool system_running = true;
+ static pthread_mutex_t g_log_mutex = PTHREAD_MUTEX_INITIALIZER;
+ static pthread_mutex_t g_metrics_mutex = PTHREAD_MUTEX_INITIALIZER;
+ 
++/* Log dosyasi (NULL ise loglar ekrana yazilir), g_log_mutex ile korunur */
++static FILE *g_log_file = NULL;
++static bool g_log_echo = false;
++
+ /* Simulasyon baslangic zamani (milisaniye) */
+ static long g_start_time_ms = 0;
+ 
+@@ -82,21 +87,67 @@ void log_event(const char *thread_id, const char *format, ...) {
+     }
+     long elapsed_ms = now - g_start_time_ms;
+ 
+-    printf("[+%06ld ms] [%-10s] ", elapsed_ms, safe_id);
++    FILE *out = (g_log_file != NULL) ? g_log_file : stdout;
+ 
+     va_list args;
+     va_start(args, format);
+-    vprintf(format, args);
+-    va_end(args);
++    va_list copy;
++    va_copy(copy, args);
+ 
+-    printf("\n");
++    fprintf(out, "[+%06ld ms] [%-10s] ", elapsed_ms, safe_id);
++    vfprintf(out, format, args);
++    fputc('\n', out);
+     /* Kilitlenme veya ani sonlanmalarda log kaybi olmamasi icin tamponu bosalt */
+-    fflush(stdout);
++    fflush(out);
++
++    /* Dosyaya yazilirken hatalar (ve istenirse diger satirlar) ekranda da gorunsun */
++    if (g_log_file != NULL && (g_log_echo || strncmp(format, "HATA", 4) == 0)) {
++        printf("[+%06ld ms] [%-10s] ", elapsed_ms, safe_id);
++        vprintf(format, copy);
++        putchar('\n');
++        fflush(stdout);
++    }
++
++    va_end(copy);
++    va_end(args);
+ 
+     pthread_mutex_unlock(&g_log_mutex);
+     /* Kritik bolge sonu */
+ }
+ 
++int log_open_file(const char *path) {
++    FILE *f = fopen(path, "w");
++    if (f == NULL) {
++        return -1;
++    }
++    pthread_mutex_lock(&g_log_mutex);
++    g_log_file = f;
++    pthread_mutex_unlock(&g_log_mutex);
++    return 0;
++}
++
++FILE *log_stream(void) {
++    pthread_mutex_lock(&g_log_mutex);
++    FILE *f = g_log_file;
++    pthread_mutex_unlock(&g_log_mutex);
++    return f;
++}
++
++void log_set_echo(bool echo) {
++    pthread_mutex_lock(&g_log_mutex);
++    g_log_echo = echo;
++    pthread_mutex_unlock(&g_log_mutex);
++}
++
++void log_close_file(void) {
++    pthread_mutex_lock(&g_log_mutex);
++    if (g_log_file != NULL) {
++        fclose(g_log_file);
++        g_log_file = NULL;
++    }
++    pthread_mutex_unlock(&g_log_mutex);
++}
++
+ /*
+  * Bir uretici tampona basariyla oge eklediginde sayaci atomik olarak artirir.
+  */
+@@ -150,7 +201,7 @@ void metrics_record_lock_wait(long wait_ms) {
+  * Simulasyon sonunda verim (throughput), bekleme/bloke sureleri ve
+  * CPU kullanimi istatistiklerini ozet tablo olarak ekrana basar.
+  */
+-void print_performance_report(double elapsed_sec) {
++void print_performance_report(FILE *out, double elapsed_sec) {
+     pthread_mutex_lock(&g_metrics_mutex);
+     long produced = g_produced_count;
+     long consumed = g_consumed_count;
+@@ -179,17 +230,17 @@ void print_performance_report(double elapsed_sec) {
+     }
+ 
+     pthread_mutex_lock(&g_log_mutex);
+-    printf("\n================ PERFORMANS ANALIZI RAPORU ================\n");
+-    printf("Toplam Calisma Suresi         : %.2f sn\n", elapsed_sec);
+-    printf("Toplam Uretilen Oge           : %ld adet (Verim: %.2f oge/sn)\n", produced, prod_throughput);
+-    printf("Toplam Tuketilen Oge          : %ld adet (Verim: %.2f oge/sn)\n", consumed, cons_throughput);
+-    printf("Tampon Bloke Olma Sayisi      : %ld kez\n", block_events);
+-    printf("Toplam Tampon Bloke Suresi    : %lld ms\n", total_block_ms);
+-    printf("Ortalama Tampon Bloke Suresi  : %.2f ms (Maks: %ld ms)\n", avg_block_ms, max_block_ms);
+-    printf("Kilit Bekleme Sayisi          : %ld kez\n", lock_events);
+-    printf("Ortalama Kilit Bekleme Suresi : %.2f ms (Toplam: %lld ms)\n", avg_lock_ms, total_lock_ms);
+-    printf("Toplam CPU Suresi (Usr+Sys)   : %.4f sn (Ort. CPU: %%%.2f)\n", cpu_time_sec, cpu_percent);
+-    printf("===========================================================\n");
+-    fflush(stdout);
++    fprintf(out, "\n================ PERFORMANS ANALIZI RAPORU ================\n");
++    fprintf(out, "Toplam Calisma Suresi         : %.2f sn\n", elapsed_sec);
++    fprintf(out, "Toplam Uretilen Oge           : %ld adet (Verim: %.2f oge/sn)\n", produced, prod_throughput);
++    fprintf(out, "Toplam Tuketilen Oge          : %ld adet (Verim: %.2f oge/sn)\n", consumed, cons_throughput);
++    fprintf(out, "Tampon Bloke Olma Sayisi      : %ld kez\n", block_events);
++    fprintf(out, "Toplam Tampon Bloke Suresi    : %lld ms\n", total_block_ms);
++    fprintf(out, "Ortalama Tampon Bloke Suresi  : %.2f ms (Maks: %ld ms)\n", avg_block_ms, max_block_ms);
++    fprintf(out, "Kilit Bekleme Sayisi          : %ld kez\n", lock_events);
++    fprintf(out, "Ortalama Kilit Bekleme Suresi : %.2f ms (Toplam: %lld ms)\n", avg_lock_ms, total_lock_ms);
++    fprintf(out, "Toplam CPU Suresi (Usr+Sys)   : %.4f sn (Ort. CPU: %%%.2f)\n", cpu_time_sec, cpu_percent);
++    fprintf(out, "===========================================================\n");
++    fflush(out);
+     pthread_mutex_unlock(&g_log_mutex);
+ }
+\ No newline at end of file
+diff --git a/src/common/utils.h b/src/common/utils.h
+index 2f565df..3d557bc 100644
+--- a/src/common/utils.h
++++ b/src/common/utils.h
+@@ -2,6 +2,7 @@
+ #define UTILS_H
+ #include <stdatomic.h>
+ #include <stdbool.h>
++#include <stdio.h>
+ 
+ /*
+     Sistemde çalışan parçacıkların durumlarını, kullandıkları kaynakları atomik şekilde basma için mutex kullanan
+@@ -16,7 +17,17 @@ extern atomic_bool system_running;
+ /* --- Temel Zaman ve Loglama Arayuzu (Mevcut Imzalar Korunmustur) --- */
+ void log_event(const char *thread_id, const char *format, ...);
+ long current_time_ms(void);
+-void print_performance_report(double elapsed_sec);
++void print_performance_report(FILE *out, double elapsed_sec);
++
++/* --- Log Dosyasi Arayuzu --- */
++/* Acildiktan sonra log_event ekrana degil bu dosyaya yazar ("HATA" ile
++   baslayan mesajlar ekrana da basilir). Basarida 0, hatada -1 dondurur. */
++int log_open_file(const char *path);
++/* true iken log satirlari dosyaya ek olarak ekrana da yazilir */
++void log_set_echo(bool echo);
++void log_close_file(void);
++/* Acik log dosyasi; yoksa NULL */
++FILE *log_stream(void);
+ 
+ /* --- Performans Metrikleri Kayit ve Sifirlama Arayuzu --- */
+ void utils_reset_metrics(void);
+diff --git a/src/main.c b/src/main.c
+index 43a10c7..194a744 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -16,24 +16,100 @@
+ #include "common/parser.h"
+ #include "common/utils.h"
+ 
++#include <errno.h>
+ #include <pthread.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <sys/stat.h>
++#include <time.h>
+ #include <unistd.h>
+ 
++#define LOG_DIR "runs"
++
+ /* Is Grubu 2 tarafindan producer.c ve consumer.c icinde tanimlanan rutinler */
+ extern void* producer_routine(void *arg);
+ extern void* consumer_routine(void *arg);
+ 
+ 
+ 
++/* "configs/deney1.cfg" -> "deney1" */
++static void config_name(const char *path, char *out, size_t out_len) {
++    const char *slash = strrchr(path, '/');
++    const char *backslash = strrchr(path, '\\');
++    if (backslash != NULL && (slash == NULL || backslash > slash)) {
++        slash = backslash;
++    }
++    snprintf(out, out_len, "%s", slash != NULL ? slash + 1 : path);
++
++    char *dot = strrchr(out, '.');
++    if (dot != NULL && dot != out) {
++        *dot = '\0';
++    }
++}
++
++/* runs/<ad>_<tarih_saat>.log dosyasini acar; basarida 0 dondurur */
++static int open_run_log(const char *name, char *path, size_t path_len) {
++    if (mkdir(LOG_DIR, 0755) != 0 && errno != EEXIST) {
++        return -1;
++    }
++
++    char stamp[32];
++    time_t now = time(NULL);
++    strftime(stamp, sizeof(stamp), "%Y%m%d_%H%M%S", localtime(&now));
++    snprintf(path, path_len, LOG_DIR "/%s_%s.log", name, stamp);
++
++    return log_open_file(path);
++}
++
++/* Performans ve kilitlenme raporlarini bir kez uretip hem ekrana hem loga yazar */
++static void write_reports(double elapsed_sec, FILE *log_copy) {
++    FILE *tmp = (log_copy != NULL) ? tmpfile() : NULL;
++    FILE *out = (tmp != NULL) ? tmp : stdout;
++
++    print_performance_report(out, elapsed_sec);
++    deadlock_write_summary(out);
++
++    if (tmp != NULL) {
++        int ch;
++        rewind(tmp);
++        while ((ch = fgetc(tmp)) != EOF) {
++            putchar(ch);
++            fputc(ch, log_copy);
++        }
++        fclose(tmp);
++        fflush(stdout);
++        fflush(log_copy);
++    }
++}
++
+ int main(int argc, char *argv[]) {
+-    if (argc < 2) {
+-        fprintf(stderr, "Kullanim: %s <yapilandirma_dosyasi>\n", argv[0]);
++    const char *config_path = NULL;
++    bool verbose = false; /* --verbose: tum loglar ekrana (eski davranis) */
++
++    for (int i = 1; i < argc; i++) {
++        if (strcmp(argv[i], "--verbose") == 0) {
++            verbose = true;
++        } else {
++            config_path = argv[i];
++        }
++    }
++
++    if (config_path == NULL) {
++        fprintf(stderr, "Kullanim: %s [--verbose] <yapilandirma_dosyasi>\n", argv[0]);
+         return 1;
+     }
+ 
+-    const char *config_path = argv[1];
++    char name[64];
++    char log_path[128];
++    bool to_file = false;
++    config_name(config_path, name, sizeof(name));
++
++    if (!verbose) {
++        to_file = (open_run_log(name, log_path, sizeof(log_path)) == 0);
++        if (!to_file) {
++            fprintf(stderr, "UYARI: log dosyasi acilamadi, loglar ekrana yazilacak\n");
++        }
++    }
+ 
+     /* Yapilandirma yapisini sifirla (henuz doldurulmamis alanlara karsi guvenlik) */
+     SystemConfig config;
+@@ -60,6 +136,11 @@ int main(int argc, char *argv[]) {
+     log_event("MAIN", "Yapilandirma yuklendi -> A[%d], B[%d], Sure: %d sn, Is parcacigi: %d",
+               config.cap_A, config.cap_B, config.duration_sec, config.thread_count);
+ 
++    if (to_file) {
++        printf("%s calisiyor (%d sn)...\n", name, config.duration_sec);
++        fflush(stdout);
++    }
++
+     /* Olcum sayaclarini ve kilitlenme izleme modulunu baslat */
+     system_running = true;
+     utils_reset_metrics();
+@@ -136,8 +217,12 @@ int main(int argc, char *argv[]) {
+ 
+     /* Arka plandaki kilitlenme izleyiciyi durdur ve ozet raporlari bas */
+     deadlock_monitor_destroy();
+-    print_performance_report(actual_elapsed_sec);
+-    deadlock_print_summary();
++    if (to_file) {
++        printf("\n################ %s ################\n", name);
++        printf("Yapilandirma : %s\n", config_path);
++        printf("Tam log      : %s\n", log_path);
++    }
++    write_reports(actual_elapsed_sec, log_stream());
+ 
+     /* Dinamik tampon belleklerini ve senkronizasyon nesnelerini temizle */
+     buffer_destroy(buf_A);
+@@ -145,7 +230,9 @@ int main(int argc, char *argv[]) {
+ 
+ 
+ 
++    log_set_echo(true); /* kapanis satiri ekranda da gorunsun */
+     log_event("MAIN", "Sistem temiz sekilde sonlandi.");
++    log_close_file();
+     return 0;
+ 
+ 

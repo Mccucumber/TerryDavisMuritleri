@@ -1045,44 +1045,49 @@ static void print_contention_status(void)
 
 void deadlock_print_summary(void)
 {
+    deadlock_write_summary(stdout);
+}
+
+void deadlock_write_summary(FILE *out)
+{
     pthread_mutex_lock(&g_lock);
     double elapsed_min = (double)(now_us() - g_start_us) / 60000000.0;
 
-    printf("\n================ KILITLENME ANALIZI OZETI ================\n");
-    printf("Tespit edilen kilitlenme olayi : %d", g_deadlock_count);
+    fprintf(out, "\n================ KILITLENME ANALIZI OZETI ================\n");
+    fprintf(out, "Tespit edilen kilitlenme olayi : %d", g_deadlock_count);
     if (elapsed_min > 0.0) {
-        printf("  (dakikada %.2f)", (double)g_deadlock_count / elapsed_min);
+        fprintf(out, "  (dakikada %.2f)", (double)g_deadlock_count / elapsed_min);
     }
-    printf("\n  - Dongusel bekleme (kilit)   : %d\n", g_lock_cycle_count);
-    printf("  - Kapasite kilitlenmesi      : %d\n", g_capacity_count);
-    printf("Kurtarma (kurban geri cekildi) : %d\n", g_recovery_count);
+    fprintf(out, "\n  - Dongusel bekleme (kilit)   : %d\n", g_lock_cycle_count);
+    fprintf(out, "  - Kapasite kilitlenmesi      : %d\n", g_capacity_count);
+    fprintf(out, "Kurtarma (kurban geri cekildi) : %d\n", g_recovery_count);
     if (g_deadlock_count > 0) {
-        printf("Tespit gecikmesi               : ort. %.1f ms, en fazla %.1f ms\n",
+        fprintf(out, "Tespit gecikmesi               : ort. %.1f ms, en fazla %.1f ms\n",
                (double)g_latency_total_us / 1000.0 / (double)g_deadlock_count,
                (double)g_latency_max_us / 1000.0);
     }
 
-    printf("\n%-7s %10s %11s %10s %8s %13s %10s %10s %9s\n", "Kaynak", "Istek", "Kilit alma",
+    fprintf(out, "\n%-7s %10s %11s %10s %8s %13s %10s %10s %9s\n", "Kaynak", "Istek", "Kilit alma",
            "Cekismeli", "Oran(%)", "Ort.bekl(us)", "Maks.bekl", "Dolu bkl.", "Bos bkl.");
     for (int r = 0; r < g_res_count; r++) {
         const DlResource *res = &g_res[r];
         double pct = res->requests > 0 ? 100.0 * (double)res->contended / (double)res->requests : 0.0;
         double avg = res->requests > 0 ? (double)res->total_wait_us / (double)res->requests : 0.0;
-        printf("%-7c %10ld %11ld %10ld %8.1f %13.1f %10d %10ld %9ld\n", res->name, res->requests,
+        fprintf(out, "%-7c %10ld %11ld %10ld %8.1f %13.1f %10d %10ld %9ld\n", res->name, res->requests,
                res->acquisitions, res->contended, pct, avg, res->max_waiting,
                res->full_blocks, res->empty_blocks);
     }
 
-    printf("\n%-10s %12s %16s %16s %16s\n", "Is parc.", "Bekleme", "Toplam bloke(ms)",
+    fprintf(out, "\n%-10s %12s %16s %16s %16s\n", "Is parc.", "Bekleme", "Toplam bloke(ms)",
            "Ort. bloke(ms)", "Maks. bloke(ms)");
     for (int i = 0; i < g_thread_count; i++) {
         const DlThread *t = &g_threads[i];
         double avg = t->wait_count > 0 ? (double)t->total_blocked_us / 1000.0 / (double)t->wait_count : 0.0;
-        printf("%-10s %12ld %16.1f %16.3f %16.1f\n", t->id, t->wait_count,
+        fprintf(out, "%-10s %12ld %16.1f %16.3f %16.1f\n", t->id, t->wait_count,
                (double)t->total_blocked_us / 1000.0, avg, (double)t->max_blocked_us / 1000.0);
     }
-    printf("==========================================================\n");
-    fflush(stdout);
+    fprintf(out, "==========================================================\n");
+    fflush(out);
     pthread_mutex_unlock(&g_lock);
 }
 

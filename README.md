@@ -59,10 +59,12 @@ make run CFG=configs/deney3.cfg       # istenen yapılandırmayla çalıştırı
 make clean                            # derleme çıktılarını siler
 ```
 
-Çıktıyı dosyaya kaydetmek için:
+Ekrana yalnızca performans ve kilitlenme özetleri (ve varsa hatalar) basılır. Tüm loglar, sonunda özetle birlikte, `runs/<yapılandırma adı>_<tarih_saat>.log` dosyasına yazılır.
+
+Tüm logları ekranda görmek için:
 
 ```sh
-./sim_app configs/deney1.cfg > deney1.txt 2>&1
+./sim_app --verbose configs/deney1.cfg
 ```
 
 ## Yapılandırma Dosyası

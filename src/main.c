@@ -16,10 +16,15 @@
 #include "common/parser.h"
 #include "common/utils.h"
 
+#include <errno.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <string.h>
+#include <sys/stat.h>
+#include <time.h>
 #include <unistd.h>
+
+#define LOG_DIR "runs"
 
 /* Is Grubu 2 tarafindan producer.c ve consumer.c icinde tanimlanan rutinler */
 extern void* producer_routine(void *arg);
@@ -27,13 +32,84 @@ extern void* consumer_routine(void *arg);
 
 
 
+/* "configs/deney1.cfg" -> "deney1" */
+static void config_name(const char *path, char *out, size_t out_len) {
+    const char *slash = strrchr(path, '/');
+    const char *backslash = strrchr(path, '\\');
+    if (backslash != NULL && (slash == NULL || backslash > slash)) {
+        slash = backslash;
+    }
+    snprintf(out, out_len, "%s", slash != NULL ? slash + 1 : path);
+
+    char *dot = strrchr(out, '.');
+    if (dot != NULL && dot != out) {
+        *dot = '\0';
+    }
+}
+
+/* runs/<ad>_<tarih_saat>.log dosyasini acar; basarida 0 dondurur */
+static int open_run_log(const char *name, char *path, size_t path_len) {
+    if (mkdir(LOG_DIR, 0755) != 0 && errno != EEXIST) {
+        return -1;
+    }
+
+    char stamp[32];
+    time_t now = time(NULL);
+    strftime(stamp, sizeof(stamp), "%Y%m%d_%H%M%S", localtime(&now));
+    snprintf(path, path_len, LOG_DIR "/%s_%s.log", name, stamp);
+
+    return log_open_file(path);
+}
+
+/* Performans ve kilitlenme raporlarini bir kez uretip hem ekrana hem loga yazar */
+static void write_reports(double elapsed_sec, FILE *log_copy) {
+    FILE *tmp = (log_copy != NULL) ? tmpfile() : NULL;
+    FILE *out = (tmp != NULL) ? tmp : stdout;
+
+    print_performance_report(out, elapsed_sec);
+    deadlock_write_summary(out);
+
+    if (tmp != NULL) {
+        int ch;
+        rewind(tmp);
+        while ((ch = fgetc(tmp)) != EOF) {
+            putchar(ch);
+            fputc(ch, log_copy);
+        }
+        fclose(tmp);
+        fflush(stdout);
+        fflush(log_copy);
+    }
+}
+
 int main(int argc, char *argv[]) {
-    if (argc < 2) {
-        fprintf(stderr, "Kullanim: %s <yapilandirma_dosyasi>\n", argv[0]);
+    const char *config_path = NULL;
+    bool verbose = false; /* --verbose: tum loglar ekrana (eski davranis) */
+
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--verbose") == 0) {
+            verbose = true;
+        } else {
+            config_path = argv[i];
+        }
+    }
+
+    if (config_path == NULL) {
+        fprintf(stderr, "Kullanim: %s [--verbose] <yapilandirma_dosyasi>\n", argv[0]);
         return 1;
     }
 
-    const char *config_path = argv[1];
+    char name[64];
+    char log_path[128];
+    bool to_file = false;
+    config_name(config_path, name, sizeof(name));
+
+    if (!verbose) {
+        to_file = (open_run_log(name, log_path, sizeof(log_path)) == 0);
+        if (!to_file) {
+            fprintf(stderr, "UYARI: log dosyasi acilamadi, loglar ekrana yazilacak\n");
+        }
+    }
 
     /* Yapilandirma yapisini sifirla (henuz doldurulmamis alanlara karsi guvenlik) */
     SystemConfig config;
@@ -59,6 +135,11 @@ int main(int argc, char *argv[]) {
 
     log_event("MAIN", "Yapilandirma yuklendi -> A[%d], B[%d], Sure: %d sn, Is parcacigi: %d",
               config.cap_A, config.cap_B, config.duration_sec, config.thread_count);
+
+    if (to_file) {
+        printf("%s calisiyor (%d sn)...\n", name, config.duration_sec);
+        fflush(stdout);
+    }
 
     /* Olcum sayaclarini ve kilitlenme izleme modulunu baslat */
     system_running = true;
@@ -136,8 +217,12 @@ int main(int argc, char *argv[]) {
 
     /* Arka plandaki kilitlenme izleyiciyi durdur ve ozet raporlari bas */
     deadlock_monitor_destroy();
-    print_performance_report(actual_elapsed_sec);
-    deadlock_print_summary();
+    if (to_file) {
+        printf("\n################ %s ################\n", name);
+        printf("Yapilandirma : %s\n", config_path);
+        printf("Tam log      : %s\n", log_path);
+    }
+    write_reports(actual_elapsed_sec, log_stream());
 
     /* Dinamik tampon belleklerini ve senkronizasyon nesnelerini temizle */
     buffer_destroy(buf_A);
@@ -145,7 +230,9 @@ int main(int argc, char *argv[]) {
 
 
 
+    log_set_echo(true); /* kapanis satiri ekranda da gorunsun */
     log_event("MAIN", "Sistem temiz sekilde sonlandi.");
+    log_close_file();
     return 0;
 
 

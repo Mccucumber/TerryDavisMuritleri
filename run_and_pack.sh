@@ -59,7 +59,7 @@ for t in $(seq 1 "$NUM_RUNS"); do
     echo -n "[${total_runs}] test${t}/${name} ... "
     start_ts="$(date +%s)"
     rc=0
-    timeout --preserve-status "${TIMEOUT_SEC}" "$BIN" "$cfg" > "$log_file" 2>&1 || rc=$?
+    timeout --preserve-status "${TIMEOUT_SEC}" "$BIN" --verbose "$cfg" > "$log_file" 2>&1 || rc=$?
     end_ts="$(date +%s)"
     elapsed=$((end_ts - start_ts))
 

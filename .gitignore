@@ -9,3 +9,6 @@ sim_app
 .DS_Store
 .vscode/
 .idea/
+
+# Calistirma loglari (buyuk dosyalar)
+runs/*.log

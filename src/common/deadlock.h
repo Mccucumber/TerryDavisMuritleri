@@ -73,6 +73,7 @@
 
 #include <pthread.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 /* Izlenebilecek en fazla is parcacigi ve kaynak (tampon) sayisi */
 #define DL_MAX_THREADS   64
@@ -217,5 +218,7 @@ double deadlock_get_avg_detection_ms(void);
 
 /* Kilitlenme sayilari, kaynak cekismesi ve bloke sureleri ozetini basar. */
 void deadlock_print_summary(void);
+/* Ayni ozeti verilen akisa (ekran veya dosya) yazar */
+void deadlock_write_summary(FILE *out);
 
 #endif /* DEADLOCK_H */

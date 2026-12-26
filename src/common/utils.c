@@ -2,6 +2,7 @@
 #include <pthread.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/resource.h>
 #include <sys/time.h>
 #include <stdatomic.h>
@@ -15,6 +16,10 @@ atomic_bool system_running = true;
  */
 static pthread_mutex_t g_log_mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_mutex_t g_metrics_mutex = PTHREAD_MUTEX_INITIALIZER;
+
+/* Log dosyasi (NULL ise loglar ekrana yazilir), g_log_mutex ile korunur */
+static FILE *g_log_file = NULL;
+static bool g_log_echo = false;
 
 /* Simulasyon baslangic zamani (milisaniye) */
 static long g_start_time_ms = 0;
@@ -82,19 +87,65 @@ void log_event(const char *thread_id, const char *format, ...) {
     }
     long elapsed_ms = now - g_start_time_ms;
 
-    printf("[+%06ld ms] [%-10s] ", elapsed_ms, safe_id);
+    FILE *out = (g_log_file != NULL) ? g_log_file : stdout;
 
     va_list args;
     va_start(args, format);
-    vprintf(format, args);
-    va_end(args);
+    va_list copy;
+    va_copy(copy, args);
 
-    printf("\n");
+    fprintf(out, "[+%06ld ms] [%-10s] ", elapsed_ms, safe_id);
+    vfprintf(out, format, args);
+    fputc('\n', out);
     /* Kilitlenme veya ani sonlanmalarda log kaybi olmamasi icin tamponu bosalt */
-    fflush(stdout);
+    fflush(out);
+
+    /* Dosyaya yazilirken hatalar (ve istenirse diger satirlar) ekranda da gorunsun */
+    if (g_log_file != NULL && (g_log_echo || strncmp(format, "HATA", 4) == 0)) {
+        printf("[+%06ld ms] [%-10s] ", elapsed_ms, safe_id);
+        vprintf(format, copy);
+        putchar('\n');
+        fflush(stdout);
+    }
+
+    va_end(copy);
+    va_end(args);
 
     pthread_mutex_unlock(&g_log_mutex);
     /* Kritik bolge sonu */
+}
+
+int log_open_file(const char *path) {
+    FILE *f = fopen(path, "w");
+    if (f == NULL) {
+        return -1;
+    }
+    pthread_mutex_lock(&g_log_mutex);
+    g_log_file = f;
+    pthread_mutex_unlock(&g_log_mutex);
+    return 0;
+}
+
+FILE *log_stream(void) {
+    pthread_mutex_lock(&g_log_mutex);
+    FILE *f = g_log_file;
+    pthread_mutex_unlock(&g_log_mutex);
+    return f;
+}
+
+void log_set_echo(bool echo) {
+    pthread_mutex_lock(&g_log_mutex);
+    g_log_echo = echo;
+    pthread_mutex_unlock(&g_log_mutex);
+}
+
+void log_close_file(void) {
+    pthread_mutex_lock(&g_log_mutex);
+    if (g_log_file != NULL) {
+        fclose(g_log_file);
+        g_log_file = NULL;
+    }
+    pthread_mutex_unlock(&g_log_mutex);
 }
 
 /*
@@ -150,7 +201,7 @@ void metrics_record_lock_wait(long wait_ms) {
  * Simulasyon sonunda verim (throughput), bekleme/bloke sureleri ve
  * CPU kullanimi istatistiklerini ozet tablo olarak ekrana basar.
  */
-void print_performance_report(double elapsed_sec) {
+void print_performance_report(FILE *out, double elapsed_sec) {
     pthread_mutex_lock(&g_metrics_mutex);
     long produced = g_produced_count;
     long consumed = g_consumed_count;
@@ -179,17 +230,17 @@ void print_performance_report(double elapsed_sec) {
     }
 
     pthread_mutex_lock(&g_log_mutex);
-    printf("\n================ PERFORMANS ANALIZI RAPORU ================\n");
-    printf("Toplam Calisma Suresi         : %.2f sn\n", elapsed_sec);
-    printf("Toplam Uretilen Oge           : %ld adet (Verim: %.2f oge/sn)\n", produced, prod_throughput);
-    printf("Toplam Tuketilen Oge          : %ld adet (Verim: %.2f oge/sn)\n", consumed, cons_throughput);
-    printf("Tampon Bloke Olma Sayisi      : %ld kez\n", block_events);
-    printf("Toplam Tampon Bloke Suresi    : %lld ms\n", total_block_ms);
-    printf("Ortalama Tampon Bloke Suresi  : %.2f ms (Maks: %ld ms)\n", avg_block_ms, max_block_ms);
-    printf("Kilit Bekleme Sayisi          : %ld kez\n", lock_events);
-    printf("Ortalama Kilit Bekleme Suresi : %.2f ms (Toplam: %lld ms)\n", avg_lock_ms, total_lock_ms);
-    printf("Toplam CPU Suresi (Usr+Sys)   : %.4f sn (Ort. CPU: %%%.2f)\n", cpu_time_sec, cpu_percent);
-    printf("===========================================================\n");
-    fflush(stdout);
+    fprintf(out, "\n================ PERFORMANS ANALIZI RAPORU ================\n");
+    fprintf(out, "Toplam Calisma Suresi         : %.2f sn\n", elapsed_sec);
+    fprintf(out, "Toplam Uretilen Oge           : %ld adet (Verim: %.2f oge/sn)\n", produced, prod_throughput);
+    fprintf(out, "Toplam Tuketilen Oge          : %ld adet (Verim: %.2f oge/sn)\n", consumed, cons_throughput);
+    fprintf(out, "Tampon Bloke Olma Sayisi      : %ld kez\n", block_events);
+    fprintf(out, "Toplam Tampon Bloke Suresi    : %lld ms\n", total_block_ms);
+    fprintf(out, "Ortalama Tampon Bloke Suresi  : %.2f ms (Maks: %ld ms)\n", avg_block_ms, max_block_ms);
+    fprintf(out, "Kilit Bekleme Sayisi          : %ld kez\n", lock_events);
+    fprintf(out, "Ortalama Kilit Bekleme Suresi : %.2f ms (Toplam: %lld ms)\n", avg_lock_ms, total_lock_ms);
+    fprintf(out, "Toplam CPU Suresi (Usr+Sys)   : %.4f sn (Ort. CPU: %%%.2f)\n", cpu_time_sec, cpu_percent);
+    fprintf(out, "===========================================================\n");
+    fflush(out);
     pthread_mutex_unlock(&g_log_mutex);
 }

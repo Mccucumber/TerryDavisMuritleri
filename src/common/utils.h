@@ -2,6 +2,7 @@
 #define UTILS_H
 #include <stdatomic.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 /*
     Sistemde çalışan parçacıkların durumlarını, kullandıkları kaynakları atomik şekilde basma için mutex kullanan
@@ -16,7 +17,17 @@ extern atomic_bool system_running;
 /* --- Temel Zaman ve Loglama Arayuzu (Mevcut Imzalar Korunmustur) --- */
 void log_event(const char *thread_id, const char *format, ...);
 long current_time_ms(void);
-void print_performance_report(double elapsed_sec);
+void print_performance_report(FILE *out, double elapsed_sec);
+
+/* --- Log Dosyasi Arayuzu --- */
+/* Acildiktan sonra log_event ekrana degil bu dosyaya yazar ("HATA" ile
+   baslayan mesajlar ekrana da basilir). Basarida 0, hatada -1 dondurur. */
+int log_open_file(const char *path);
+/* true iken log satirlari dosyaya ek olarak ekrana da yazilir */
+void log_set_echo(bool echo);
+void log_close_file(void);
+/* Acik log dosyasi; yoksa NULL */
+FILE *log_stream(void);
 
 /* --- Performans Metrikleri Kayit ve Sifirlama Arayuzu --- */
 void utils_reset_metrics(void);
