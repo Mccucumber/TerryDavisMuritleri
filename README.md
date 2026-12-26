@@ -4,6 +4,8 @@
 
 Sakarya Üniversitesi Bilgisayar Mühendisliği, İşletim Sistemleri dersi 2026–2027 Güz dönemi projesi (Grup 26).
 
+**Repo:** https://github.com/Mccucumber/TerryDavisMuritleri
+
 ## Geliştiriciler
 
 | Geliştirici | GitHub | Sorumluluk |
