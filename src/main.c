@@ -48,7 +48,7 @@ static void config_name(const char *path, char *out, size_t out_len) {
     }
 }
 
-/* runs/<ad>_<tarih_saat>.log dosyasini acar; basarida 0 dondurur */
+/* docs/ciktilar/<ad>_<tarih_saat>.log dosyasini acar; basarida 0 dondurur */
 static int open_run_log(const char *name, char *path, size_t path_len) {
     if (mkdir(LOG_DIR, 0755) != 0 && errno != EEXIST) {
         return -1;

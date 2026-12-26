@@ -59,7 +59,7 @@ make run CFG=configs/deney3.cfg       # istenen yapılandırmayla çalıştırı
 make clean                            # derleme çıktılarını siler
 ```
 
-Ekrana performans ve kilitlenme özetleri, ilk kilitlenme olayının ayrıntısı ve varsa hatalar basılır. Tüm loglar, sonunda özetle birlikte, `runs/<yapılandırma adı>_<tarih_saat>.log` dosyasına yazılır.
+Ekrana performans ve kilitlenme özetleri, ilk kilitlenme olayının ayrıntısı ve varsa hatalar basılır. Tüm loglar, sonunda özetle birlikte, `docs/ciktilar/<yapılandırma adı>_<tarih_saat>.log` dosyasına yazılır.
 
 Tüm logları ekranda görmek için:
 
